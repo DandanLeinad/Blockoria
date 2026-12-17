@@ -1,8 +1,8 @@
 ---
 name: DCO Signed-off-by Check
 
-on:
-  pull_request: {}
+on:  # yamllint disable-line rule:truthy
+  pull_request:
   push:
     branches:
       - main

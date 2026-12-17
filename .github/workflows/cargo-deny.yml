@@ -1,4 +1,4 @@
-# .github/workflows/cargo-deny.yml
+---
 name: Cargo Deny
 
 on:
