@@ -34,6 +34,8 @@ repos:
           [
             "--workspace",
             "--all-targets",
+            "--features",
+            "rfd/gtk3",
             "--",
             "-D",
             "warnings"
