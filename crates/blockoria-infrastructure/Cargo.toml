@@ -8,13 +8,10 @@ license.workspace = true
 [dependencies]
 blockoria-domain = { path = "../blockoria-domain" }
 blockoria-application = { path = "../blockoria-application" }
-tokio = { version = "1", features = ["fs", "io-util", "sync", "time"] }
-walkdir = "2"
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 dirs = "7"
-uuid = { version = "1", features = ["v4", "serde"] }
 tempfile = "3"
 toml = "1"
 

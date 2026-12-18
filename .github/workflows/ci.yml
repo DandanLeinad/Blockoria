@@ -1,7 +1,7 @@
 ---
 name: CI
 
-on:
+on:  # yamllint disable-line rule:truthy
   push:
     branches: [main]
   pull_request:
@@ -41,7 +41,9 @@ jobs:
         run: cargo fmt --all --check
 
       - name: Run clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: |
+          cargo clippy --workspace --all-targets \
+            --features rfd/gtk3 -- -D warnings
 
       - name: Check docs build
         run: cargo doc --workspace --no-deps
@@ -82,10 +84,10 @@ jobs:
             ${{ runner.os }}-cargo-
 
       - name: Run tests
-        run: cargo test --workspace --all-targets
+        run: cargo test --workspace --all-targets --features rfd/gtk3
 
       - name: Run doctests
-        run: cargo test --workspace --doc
+        run: cargo test --workspace --doc --features rfd/gtk3
 
   pre-commit:
     name: Pre-commit Hooks

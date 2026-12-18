@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.11.1] - 2026-12-17
+
+### Dependencies
+- deps(frontend): update npm packages to latest — radix-ui 1.3.x, @tauri-apps/api 2.13.0, @tauri-apps/plugin-dialog 2.9.0, @tauri-apps/plugin-fs 2.8.0, @tauri-apps/plugin-opener 2.7.3, react 19.3.1, react-dom 19.3.1, react-router-dom 7.18.8, tailwindcss 4.3.5, tailwind-merge 3.7.3, lucide-react 1.93.0, vite 8.4.4, vitest 5.1.2, eslint 10.17.0, typescript-eslint 8.76.0, @vitejs/plugin-react 6.3.1
+- deps(frontend): add `typecheck` npm script (`tsc -b`)
+- deps(backend): remove unused `tokio`, `uuid`, `walkdir` from blockoria-infrastructure (were declared but never imported)
+- deps(security): update cargo-deny advisories — remove obsolete RUSTSEC-2024-0370, RUSTSEC-2025-0081, RUSTSEC-2025-0075, RUSTSEC-2025-0080, RUSTSEC-2025-0100, RUSTSEC-2025-0098; add chrono RUSTSEC-2026-0543 (unmaintained, tracked in issue #21 for jiff migration)
+
+### Fixes
+- fix(pre-commit): update TypeScript check to use new `typecheck` npm script (`bun run --cwd app typecheck`)
+
+### Documentation
+- docs(readme): update Vite badge 8.3→8.4; clarify tokio is transitive via Tauri (not direct dep)
+
 ## [0.11.0] - 2026-11-09
 
 ### Features

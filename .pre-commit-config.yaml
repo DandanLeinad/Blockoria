@@ -34,6 +34,8 @@ repos:
           [
             "--workspace",
             "--all-targets",
+            "--features",
+            "rfd/gtk3",
             "--",
             "-D",
             "warnings"
@@ -157,7 +159,7 @@ repos:
           python -c "
           import subprocess, sys
           sys.exit(subprocess.run(
-              ['bun', '--cwd', 'app', 'run', 'tsc', '--noEmit'],
+              ['bun', 'run', '--cwd', 'app', 'typecheck'],
               shell=False
           ).returncode)
           "

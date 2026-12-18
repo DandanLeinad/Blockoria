@@ -11,7 +11,7 @@
 [![Tauri](https://img.shields.io/badge/Tauri-2.x-4f46e5?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app)
 [![React](https://img.shields.io/badge/React-19.3-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-8.3-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Vite](https://img.shields.io/badge/Vite-8.4-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078d6?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com/windows)
 
 ---
@@ -95,7 +95,7 @@ cd app && bun run test                # 47 frontend tests (Vitest + RTL)
 
 | Camada                                    | Tecnologia                                                             |
 | ----------------------------------------- | ---------------------------------------------------------------------- |
-| **Domain / Application / Infrastructure** | Rust 1.80+, Edition 2024, `thiserror`, `serde`, `tokio`                |
+| **Domain / Application / Infrastructure** | Rust 1.80+, Edition 2024, `thiserror`, `serde` (tokio transitivo via Tauri)                |
 | **Frontend**                              | Tauri 2.x, React 19.3, TypeScript 6.0, Vite 8.3, Bun                   |
 | **UI Components**                         | shadcn/ui (Radix UI + Tailwind)                                        |
 | **Routing**                               | React Router v7 (nested routes, errorElement)                          |

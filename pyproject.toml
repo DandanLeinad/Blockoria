@@ -13,5 +13,5 @@ dependencies = []
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
-    "zensical>=0.0.70"
+    "zensical>=0.1.6"
 ]
