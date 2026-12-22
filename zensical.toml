@@ -1,28 +1,48 @@
-# ============================================================================
-#
-# Zensical Configuration for Blockoria
-# Portuguese only (pt-BR)
-#
-# ============================================================================
-
+# Blockoria · Zensical 0.1.7 · pt-BR
 [project]
 site_name = "Blockoria"
 site_description = "Gerenciador de backups de mundos Minecraft Bedrock Edition."
 site_author = "DandanLeinad"
-site_url = "https://dandanleinad.github.io/blockoria/"
-copyright = """
-Copyright &copy; 2026 DandanLeinad
-"""
+site_url = "https://dandanleinad.github.io/Blockoria/"
+repo_url = "https://github.com/DandanLeinad/Blockoria"
+repo_name = "DandanLeinad/Blockoria"
+edit_uri = "edit/main/docs/"
+copyright = "Copyright &copy; 2026 DandanLeinad"
+
+nav = [
+  { "Início" = "index.md" },
+  { "Usar" = [
+    { "Instalação" = "usar/instalacao.md" },
+    { "Backup e restauração" = "usar/backup.md" },
+    { "Problemas comuns" = "usar/problemas.md" },
+  ] },
+  { "Desenvolver" = [
+    { "Domínio" = "domain.md" },
+    { "Aplicação" = "application.md" },
+    { "Front-end" = "frontend.md" },
+  ] },
+  { "Projeto" = [
+    { "Decisões (ADRs)" = [
+      { "ADR-0001: Taxonomia de erros por camada (`ApplicationError`)" = "adr/0001-error-taxonomy.md" },
+      { "ADR-0002: Feature flags com default no código e sobreposição só em debug" = "adr/0002-feature-flags.md" },
+    ] },
+    { "Especificações" = [
+      { "Spec: Listar Mundos (Tela 1 de 3)" = "specs/01-list-worlds.md" },
+      { "Spec: Criar Backup (Tela 2 de 3)" = "specs/02-create-backup.md" },
+      { "Spec: Restaurar Backup (Tela 3 de 3)" = "specs/03-restore-backup.md" },
+      { "Spec: Deletar Backup (Tela 4 de 3 - Operação extra)" = "specs/04-delete-backup.md" },
+      { "Spec: LE-NBT Parser para level.dat (Minecraft Bedrock)" = "specs/05-nbt-leveldat-parser.md" },
+      { "Spec: Toast Notifications System (v2)" = "specs/06-toast-notifications.md" },
+      { "Spec: Tratamento de Erros — Taxonomia, Contrato IPC e UX (07)" = "specs/07-error-handling.md" },
+      { "Spec: Feature Flags — Mecanismo e Ciclo de Vida (08)" = "specs/08-feature-flags.md" },
+    ] },
+    { "Novidades" = "https://github.com/DandanLeinad/Blockoria/blob/main/CHANGELOG.md" },
+  ] },
+]
 
 [project.theme]
 language = "pt-BR"
-favicon = "assets/favicon.svg"
-
-# ----------------------------------------------------------------------------
-# Feature toggles
-# ----------------------------------------------------------------------------
 features = [
-  "announce.dismiss",
   "content.action.edit",
   "content.action.view",
   "content.code.annotate",
@@ -30,6 +50,7 @@ features = [
   "content.code.select",
   "content.tabs.link",
   "content.tooltips",
+  "navigation.footer",
   "navigation.instant",
   "navigation.instant.prefetch",
   "navigation.path",
@@ -42,45 +63,19 @@ features = [
   "toc.follow",
 ]
 
-# ----------------------------------------------------------------------------
-# Navigation structure (pt-BR only for now)
-# ----------------------------------------------------------------------------
-nav = [
-  { "Início" = "index.md" },
-  { "Domínio" = "domain.md" },
-  { "Aplicação" = "application.md" },
-  { "Front-end" = "frontend.md" },
-]
+[project.theme.icon]
+repo = "fontawesome/brands/github"
 
-# ----------------------------------------------------------------------------
-# Logo & Favicon
-# ----------------------------------------------------------------------------
-# logo = "assets/logo.svg"
-# favicon = "assets/favicon.svg"
-
-# ----------------------------------------------------------------------------
-# Fonts
-# ----------------------------------------------------------------------------
-# [project.theme.font]
-# text = "Inter"
-# code = "Jetbrains Mono"
-
-# ----------------------------------------------------------------------------
-# Color Palette
-# ----------------------------------------------------------------------------
 [[project.theme.palette]]
 scheme = "default"
 toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
+toggle.name = "Alternar para modo escuro"
 
 [[project.theme.palette]]
 scheme = "slate"
 toggle.icon = "lucide/moon"
-toggle.name = "Switch to light mode"
+toggle.name = "Alternar para modo claro"
 
-# ----------------------------------------------------------------------------
-# Extensions
-# ----------------------------------------------------------------------------
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.attr_list]
@@ -89,8 +84,6 @@ toggle.name = "Switch to light mode"
 [project.markdown_extensions.md_in_html]
 [project.markdown_extensions.toc]
 permalink = true
-[project.markdown_extensions.pymdownx.arithmatex]
-generic = true
 [project.markdown_extensions.pymdownx.betterem]
 [project.markdown_extensions.pymdownx.caret]
 [project.markdown_extensions.pymdownx.details]
@@ -108,7 +101,7 @@ pygments_lang_class = true
 [project.markdown_extensions.pymdownx.smartsymbols]
 [project.markdown_extensions.pymdownx.superfences]
 custom_fences = [
-  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
 [project.markdown_extensions.pymdownx.tabbed]
 alternate_style = true
