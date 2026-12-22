@@ -1,3 +1,9 @@
+---
+icon: lucide/flag
+status: Accepted
+date: 2026-11-01
+---
+
 # ADR-0002: Feature flags com default no código e sobreposição só em debug
 
 ## Status

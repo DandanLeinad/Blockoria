@@ -1,3 +1,9 @@
+---
+icon: lucide/alert-triangle
+status: Accepted
+date: 2026-10-19
+---
+
 # ADR-0001: Taxonomia de erros por camada (`ApplicationError`)
 
 ## Status
@@ -47,4 +53,3 @@ Especificação completa: `docs/specs/07-error-handling.md`.
 
 - Spec: [`docs/specs/07-error-handling.md`](../specs/07-error-handling.md)
 - BDD: [`tests/features/07-error-handling.feature`](../../tests/features/07-error-handling.feature)
-- Docs: [`docs/application.md`](../application.md) · [`docs/frontend.md`](../frontend.md) · [`docs/domain.md`](../domain.md)

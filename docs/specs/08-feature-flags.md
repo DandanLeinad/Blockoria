@@ -1,3 +1,8 @@
+---
+icon: lucide/flag
+status: Implementada
+---
+
 # Spec: Feature Flags — Mecanismo e Ciclo de Vida (08)
 
 ## Visão Geral

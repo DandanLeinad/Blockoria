@@ -12,14 +12,17 @@ copyright = "Copyright &copy; 2026 DandanLeinad"
 nav = [
   { "Início" = "index.md" },
   { "Usar" = [
-    { "Instalação" = "usar/instalacao.md" },
-    { "Backup e restauração" = "usar/backup.md" },
-    { "Problemas comuns" = "usar/problemas.md" },
+    { "Instalação" = "use/installation.md" },
+    { "Backup e restauração" = "use/backup.md" },
+    { "Problemas comuns" = "use/troubleshooting.md" },
   ] },
   { "Desenvolver" = [
-    { "Domínio" = "domain.md" },
-    { "Aplicação" = "application.md" },
-    { "Front-end" = "frontend.md" },
+    { "Arquitetura" = "develop/architecture.md" },
+    { "Domínio" = "develop/domain.md" },
+    { "Aplicação" = "develop/application.md" },
+    { "Infraestrutura" = "develop/infrastructure.md" },
+    { "Front-end" = "develop/frontend.md" },
+    { "Testes" = "develop/testing.md" },
   ] },
   { "Projeto" = [
     { "Decisões (ADRs)" = [

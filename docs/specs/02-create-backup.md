@@ -1,3 +1,8 @@
+---
+icon: lucide/hard-drive
+status: Implementada
+---
+
 # Spec: Criar Backup (Tela 2 de 3)
 
 ## Visão Geral

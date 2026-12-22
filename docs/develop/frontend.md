@@ -2,15 +2,11 @@
 icon: lucide/monitor
 ---
 
-# Frontend (Tauri + React + TypeScript)
+# Front-end (Tauri + React + TypeScript)
 
-Documentação técnica da interface gráfica do Blockoria.
+> Documentação técnica da interface gráfica do Blockoria para desenvolvedores.
 
-> **Status**: ✅ Implementado — **4 telas MVP**, **47 testes unitários**, **contrato de erros estruturado** (spec 07), **shadcn/ui**, **Toast v2**, **Settings**.
-
----
-
-## 🏗️ Arquitetura
+## Arquitetura
 
 O frontend é um **driving adapter** na arquitetura hexagonal:
 
@@ -32,23 +28,23 @@ O frontend é um **driving adapter** na arquitetura hexagonal:
 │                         │                                    │
 │         invoke()        │         Tauri IPC                  │
 └─────────────────────────┼────────────────────────────────────┘
-                          ▼
-              ┌─────────────────────────┐
-              │      Tauri Commands     │
-              │  (src-tauri/src/lib.rs) │
-              └───────────┬─────────────┘
-                          ▼
-              ┌─────────────────────────┐
-              │    blockoria-application│
-              │      (Use Cases)        │
-              └─────────────────────────┘
+                           ▼
+               ┌─────────────────────────┐
+               │      Tauri Commands     │
+               │  (src-tauri/src/lib.rs) │
+               └───────────┬─────────────┘
+                           ▼
+               ┌─────────────────────────┐
+               │    blockoria-application│
+               │      (Use Cases)        │
+               └─────────────────────────┘
 ```
 
-8 commands IPC (`cmd_list_worlds`, `cmd_create_backup`, `cmd_list_backups`, `cmd_restore_backup`, `cmd_delete_backup`, `cmd_get_backup_root`, `cmd_get_config`, `cmd_save_config`) — contratos completos na seção [Integração Tauri](#-integração-tauri-ipc).
+9 comandos IPC (`cmd_list_worlds`, `cmd_create_backup`, `cmd_list_backups`, `cmd_restore_backup`, `cmd_delete_backup`, `cmd_get_backup_root`, `cmd_get_config`, `cmd_save_config`, `cmd_feature_flags`) — contratos completos na seção [Integração Tauri](#integração-tauri-ipc).
 
 ---
 
-## 📁 Estrutura
+## Estrutura
 
 ```
 app/
@@ -57,7 +53,7 @@ app/
 ├── components.json         # shadcn/ui config
 └── src/
     ├── main.tsx            # Entry: ErrorBoundary → App
-    ├── App.tsx             # ToastProvider → RouterProvider
+    ├── App.tsx             # ToastProvider (custom) → RouterProvider
     ├── router.tsx          # Rotas + errorElement (RouteError)
     ├── index.css           # Tailwind v4 theme (@theme) — fonte da verdade dos tokens
     ├── lib/utils.ts        # cn() = clsx + tailwind-merge
@@ -65,7 +61,7 @@ app/
     │   │                   # ToastContext, ToastContainer, Theme(.tsx/-Context),
     │   │                   # AppLayout, ErrorBoundary, ErrorScreen, RouteError
     │   └── ui/             # shadcn/ui: button, card, dialog, toast, switch,
-    │                       # label, separator, Icons (Lucide)
+    │                       # label, separator, Icons (Lucide), Toaster (sonner)
     ├── pages/              # WorldListPage, CreateBackupPage, ListBackupsPage, SettingsPage
     ├── test/setup.ts       # Vitest setup (mocka invoke + plugins Tauri)
     └── utils/
@@ -75,35 +71,20 @@ app/
 
 ---
 
-## 🎨 Design System (Tailwind v4 + shadcn/ui)
+## Toast Notifications — Uso Misto (Dead Code Parcial)
 
-- **Tokens semânticos** via `@theme` em `src/index.css`: cores (background/foreground/card/primary/muted/destructive/success/warning), radius, com variante dark. **Fonte da verdade é o arquivo** — não copiamos os valores aqui.
-- **Classes utilitárias**: geradas pelo Tailwind v4 a partir do `@theme` (`.bg-*`, `.text-*`, `.border-*`, opacidades semânticas como `.bg-destructive/10`). Consulte a [documentação do Tailwind](https://tailwindcss.com/docs) para a geração.
-- **`.bg-overlay`**: backdrop semântico de modal (adapta light/dark automaticamente).
-- **Componentes** shadcn/ui (Radix + Tailwind) em `src/components/ui/`: Button (6 variants), Card, Dialog, Toast, Switch, Label, Separator, Icons (wrapper Lucide tree-shaken).
-- **`cn()`** (`src/lib/utils.ts`): `twMerge(clsx(inputs))`.
+> **Atenção:** o projeto usa **dois sistemas de toast simultaneamente**. Isso é dead code parcial.
 
----
+| Sistema | Onde é usado | Arquivo principal |
+|---------|--------------|-------------------|
+| **Custom ToastContainer/ToastContext** | WorldList, CreateBackup, ErrorBoundary | `src/components/ToastContainer.tsx`, `src/components/ToastContext.tsx` |
+| **Sonner** (via `toast` de `"sonner"`) | ListBackups, SettingsPage | `src/components/ui/toast.tsx` (wrapper do Sonner) |
 
-## 🔔 Toast Notifications v2
-
-Sistema completo de notificações (`ToastContext.tsx` + `ToastContainer.tsx`): stack FIFO (5 max, gap 8px), animações slide-in/out com progress bar, pause on hover/focus, action buttons, rich content (`ReactNode`), `persist`, 6 posições, acessibilidade completa (`role="status"/"alert"`, `aria-live`, teclado).
-
-```tsx
-const { success, error, toast } = useToast()
-
-success('Backup criado com sucesso!')
-error('Falha ao criar backup', {
-  action: { label: 'Tentar novamente', onClick: handleRetry },
-})
-toast('Processando...', { richContent: <ProgressBar value={50} />, persist: true })
-```
-
-> API completa e critérios: [`docs/specs/06-toast-notifications.md`](specs/06-toast-notifications.md)
+> **Dead code parcial:** existem dois sistemas de toast coexistindo. O custom (`ToastProvider` em `App.tsx`) é usado nas telas antigas; o Sonner (wrapper em `src/components/ui/toast.tsx`) é usado nas telas novas. Não há plano documentado de unificação.
 
 ---
 
-## 🧭 Roteamento (React Router v7)
+## Roteamento (React Router v7)
 
 ```tsx
 // src/router.tsx
@@ -112,7 +93,7 @@ export const router = createBrowserRouter([
     path: '/',
     element: (
       <ThemeProvider>
-        <ToastProvider>
+        <ToastProvider>        {/* custom ToastContext */}
           <AppLayout />
         </ToastProvider>
       </ThemeProvider>
@@ -128,13 +109,13 @@ export const router = createBrowserRouter([
 ])
 ```
 
-Não usamos loaders — **cada tela carrega seus dados no próprio componente** (`useEffect` + `invoke`), com estados loading/error/empty. Crashes de rota/render são capturados pelo `errorElement`.
+Não usamos loaders — cada tela carrega seus dados no próprio componente (`useEffect` + `invoke`), com estados loading/error/empty. Crashes de rota/render são capturados pelo `errorElement`.
 
 **Layout** (`AppLayout.tsx`): sidebar fixa (desktop) + header mobile, `NavLink` com estado ativo, `<Outlet />` no main.
 
 ---
 
-## 📱 Telas (MVP)
+## Telas (MVP)
 
 | Tela | Rota | Arquivos | Command Tauri |
 |------|------|----------|---------------|
@@ -143,16 +124,11 @@ Não usamos loaders — **cada tela carrega seus dados no próprio componente** 
 | ListBackups | `/world/:folderName/backups` | `ListBackups.tsx` / `ListBackupsPage.tsx` | `cmd_list_backups`, `cmd_restore_backup`, `cmd_delete_backup` |
 | Settings | `/settings` | `SettingsPage.tsx` + `Theme.tsx` | `cmd_get_config`, `cmd_save_config` |
 
-Comportamentos comuns a todas: estados loading/empty/error com retry, navegação por teclado (`Escape` fecha modal/tela), toasts de sucesso/erro, mensagens de erro via `humanMessage(getTauriError(err))`.
-
-- **WorldList**: grid de cards com ícone, nome, versão, badge (Compartilhado/Conta); click no card → CreateBackup; "Ver backups" → ListBackups. Tela de erro com mensagem mapeada + detalhe bruto (RF-05).
-- **CreateBackup**: confirmação com diretório de destino real (via `cmd_get_backup_root`, fallback informativo se o command falhar); loading no botão; sucesso com "Ver backups" / "Criar outro".
-- **ListBackups**: cards ordenados por data (mais recente primeiro), modais de confirmação para Restaurar ("substituirá TODOS os arquivos") e Deletar ("NÃO PODE ser desfeita"), "Abrir pasta no Explorer" via plugin-opener.
-- **Settings**: seletor de tema Light/Dark/System, persistido em `%APPDATA%\Blockoria\config.toml`, aplicação imediata via `ThemeContext`.
+Comportamentos comuns: estados loading/empty/error com retry, navegação por teclado (`Escape` fecha modal/tela), toasts de sucesso/erro, mensagens de erro via `humanMessage(getTauriError(err))`.
 
 ---
 
-## 🔌 Integração Tauri (IPC)
+## Integração Tauri (IPC) {#integração-tauri-ipc}
 
 ### Contrato de Erros (`CommandError`, spec 07 RF-03)
 
@@ -189,7 +165,7 @@ export function humanMessage(error: TauriError): string
 // unknown     → "Erro desconhecido" (+ payload bruto como detalhe)
 ```
 
-Uso: `humanMessage(getTauriError(err))` — padrão em toasts (`Erro ao restaurar: ...`), banners e telas de erro. **Bugfix RF-05**: o WorldList usava `err instanceof Error` (sempre falso para a string do Tauri) e mostrava "Erro desconhecido" fixo — agora mostra a mensagem mapeada, com o payload bruto como linha de detalhe quando `unknown`.
+Uso: `humanMessage(getTauriError(err))` — padrão em toasts, banners e telas de erro. **Bugfix RF-05**: o WorldList usava `err instanceof Error` (sempre falso para a string do Tauri) e mostrava "Erro desconhecido" fixo — agora mostra a mensagem mapeada, com o payload bruto como linha de detalhe quando `unknown`.
 
 ### Crash de Render (RF-06)
 
@@ -252,11 +228,29 @@ await invoke('cmd_save_config', { config: { theme: 'dark' } })
 
 ---
 
-## 🧪 Testes
+## Comandos IPC (9 no total)
 
-Vitest + React Testing Library + jsdom. Setup em `src/test/setup.ts` (mocka `@tauri-apps/api/core` e os plugins). O alias `@/` está configurado no `vitest.config.ts` via `fileURLToPath`.
+Contados em `src-tauri/src/lib.rs`:
 
-Padrão obrigatório (AGENTS.md) — blocos Given/When/Then comentados:
+| # | Command | Descrição |
+|---|---------|-----------|
+| 1 | `cmd_list_worlds` | Lista mundos → `WorldSummaryDto[]` |
+| 2 | `cmd_create_backup` | Cria backup → `CreateBackupResponseDto` |
+| 3 | `cmd_list_backups` | Lista backups → `BackupSummaryDto[]` |
+| 4 | `cmd_restore_backup` | Restaura backup → `RestoreBackupResponseDto` |
+| 5 | `cmd_delete_backup` | Deleta backup → `DeleteBackupResponseDto` |
+| 6 | `cmd_get_backup_root` | Retorna backup_root configurado → `String` |
+| 7 | `cmd_get_config` | Retorna config (theme) → `ConfigDto` |
+| 8 | `cmd_save_config` | Salva config (theme) → `()` |
+| 9 | `cmd_feature_flags` | Mapa resolvido de feature flags → `{ name: enabled }` (spec 08) |
+
+---
+
+## Testes
+
+Vitest + React Testing Library + jsdom. Setup em `src/test/setup.ts` (mocka `@tauri-apps/api/core` e os plugins Tauri). O alias `@/` está configurado no `vitest.config.ts` via `fileURLToPath`.
+
+Padrão obrigatório — blocos Given/When/Then comentados:
 
 ```tsx
 it('given a structured rejection when loading fails then shows the mapped human message', async () => {
@@ -292,22 +286,22 @@ cd app && bun run build        # TypeScript + Vite build OK
 
 ---
 
-## ⚙️ Configuração
+## Configuração
 
 > **Fonte da verdade são os arquivos** — este doc não copia configs (cópia apodrece):
->
-> | Arquivo | O que define |
-> |---------|--------------|
-> | `vite.config.ts` | Plugins React/Tailwind, alias `@/` (`fileURLToPath`), dev server porta 1420 |
-> | `vitest.config.ts` | jsdom, setup, alias `@/`, glob de testes |
-> | `tsconfig.app.json` | `verbatimModuleSyntax`, `moduleResolution: bundler`, strict |
-> | `components.json` | shadcn/ui (style new-york, baseColor slate, aliases `@/`) |
-> | `src-tauri/tauri.conf.json` | `frontendDist: ../app/dist`, `devUrl: http://localhost:1420`, hooks bun |
-> | `package.json` | Dependências e scripts |
+
+| Arquivo | O que define |
+|---------|--------------|
+| `vite.config.ts` | Plugins React/Tailwind, alias `@/` (`fileURLToPath`), dev server porta 1420 |
+| `vitest.config.ts` | jsdom, setup, alias `@/`, glob de testes |
+| `tsconfig.app.json` | `verbatimModuleSyntax`, `moduleResolution: bundler`, strict |
+| `components.json` | shadcn/ui (style new-york, baseColor slate, aliases `@/`) |
+| `src-tauri/tauri.conf.json` | `frontendDist: ../app/dist`, `devUrl: http://localhost:1420`, hooks bun |
+| `package.json` | Dependências e scripts |
 
 ---
 
-## 🚀 Comandos de Desenvolvimento
+## Comandos de Desenvolvimento
 
 ```bash
 cd app && bun run dev         # Vite dev server (http://localhost:1420)
@@ -322,24 +316,10 @@ cargo test                    # Backend (237 passed)
 
 ---
 
-## 🔮 Próximos Passos (Pós-MVP)
-
-| Item | Prioridade |
-|------|------------|
-| Toast "promise" (auto-show loading → success/error) | Média |
-| Configurações avançadas (diretório de backup, auto-backup) | Média |
-| Histórico de toasts (notification center) | Baixa |
-| Sons/notificações do sistema | Baixa |
-| Drag & drop para restaurar | Baixa |
-| Preview do backup antes de restaurar | Baixa |
-| Internacionalização (i18n) | Baixa |
-
----
-
-## 📚 Referências
+## Referências
 
 - [SDD Specs](specs/) — 01–04 telas, 05 NBT, 06 Toast, **07 Tratamento de Erros**
 - [BDD Features](../tests/features/) — Cenários Gherkin
-- [ADR-0001: Taxonomia de erros](adr/0001-error-taxonomy.md)
-- [Domain Docs](domain.md) · [Application Docs](application.md)
+- [ADR-0001: Taxonomia de erros](../adr/0001-error-taxonomy.md)
+- [Domain Docs](../develop/domain.md) · [Application Docs](../develop/application.md)
 - [Tauri v2](https://tauri.app/v2/) · [React Router v7](https://reactrouter.com/) · [Tailwind v4](https://tailwindcss.com/docs) · [shadcn/ui](https://ui.shadcn.com/)

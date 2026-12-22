@@ -1,8 +1,9 @@
-# Spec: LE-NBT Parser para level.dat (Minecraft Bedrock)
+---
+icon: lucide/database
+status: Implementada
+---
 
-> **Status:** Em desenvolvimento
-> **Branch:** `feat/nbt-leveldat-parser`
-> **Relacionado:** `blockoria-infrastructure` crate
+# Spec: LE-NBT Parser para level.dat (Minecraft Bedrock)
 
 ---
 

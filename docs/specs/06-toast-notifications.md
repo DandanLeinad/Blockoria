@@ -1,3 +1,8 @@
+---
+icon: lucide/bell
+status: Implementada
+---
+
 # Spec: Toast Notifications System (v2)
 
 ## Visão Geral

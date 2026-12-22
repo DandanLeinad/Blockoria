@@ -1,3 +1,8 @@
+---
+icon: lucide/rotate-ccw
+status: Implementada
+---
+
 # Spec: Restaurar Backup (Tela 3 de 3)
 
 ## Visão Geral

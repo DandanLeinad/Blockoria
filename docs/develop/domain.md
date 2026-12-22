@@ -20,7 +20,7 @@ Camada de domínio pura, sem dependências externas.
 | `BackupPath` | Caminho do diretório de backup | 5 |
 | `WorldLocation` | Localização do mundo: `Account(AccountId)` \| `Shared` | 11 |
 
-## Novos métodos / traits (atualizações recentes)
+## Métodos / Traits Relevantes
 
 - `BackupTimestamp::from_filename_safe()` — Parse de timestamp do nome do diretório (`YYYY-MM-DDTHH-MM-SSZ`)
 - `BackupTimestamp: Ord` — Ordenação para listar backups mais recentes primeiro
@@ -80,7 +80,7 @@ crates/blockoria-domain/
     ├── world_icon_path.rs
     ├── backup_timestamp.rs
     ├── backup_path.rs
-    ├── world_location.rs       # NOVO: WorldLocation enum
+    ├── world_location.rs       # WorldLocation enum
     └── entities.rs             # World, Backup
 ```
 
@@ -90,7 +90,3 @@ O parser LE-NBT em `blockoria-infrastructure/src/nbt/` extrai `WorldVersion` do 
 - `extract_world_version(&NbtValue)` → `Option<WorldVersion>`
 - Suporta `TAG_Int_Array` e `TAG_List[TAG_Int]` para `lastOpenedWithVersion`
 - Integrado em `FileWorldRepository::parse_level_dat_version()`
-
-## Próximos Passos
-
-A camada de domínio está **completa**. Próximos passos na camada de aplicação e infraestrutura.

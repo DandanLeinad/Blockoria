@@ -1,3 +1,8 @@
+---
+icon: lucide/alert-triangle
+status: Implementada
+---
+
 # Spec: Tratamento de Erros — Taxonomia, Contrato IPC e UX (07)
 
 ## Visão Geral

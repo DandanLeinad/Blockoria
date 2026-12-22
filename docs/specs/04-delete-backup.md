@@ -1,3 +1,8 @@
+---
+icon: lucide/trash-2
+status: Implementada
+---
+
 # Spec: Deletar Backup (Tela 4 de 3 - Operação extra)
 
 ## Visão Geral

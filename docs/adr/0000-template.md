@@ -1,3 +1,8 @@
+---
+icon: lucide/file-text
+status: Template
+---
+
 # ADR-NNNN: [Título da Decisão]
 
 ## Status

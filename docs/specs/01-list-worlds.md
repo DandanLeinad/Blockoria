@@ -1,3 +1,8 @@
+---
+icon: lucide/list
+status: Implementada
+---
+
 # Spec: Listar Mundos (Tela 1 de 3)
 
 ## Visão Geral
