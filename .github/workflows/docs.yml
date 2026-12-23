@@ -20,7 +20,16 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install zensical
+      - name: Copy shared assets for pt-BR
+        run: |
+          mkdir -p docs/pt-BR/assets
+          cp -r docs/assets/* docs/pt-BR/assets/
+      - name: Copy shared assets for en
+        run: |
+          mkdir -p docs/en/assets
+          cp -r docs/assets/* docs/en/assets/
       - run: zensical build --clean --strict
+      - run: zensical build -f zensical.en.toml --clean --strict
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

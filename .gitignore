@@ -3,6 +3,8 @@
 
 # Zensical
 site/
+docs/pt-BR/assets/
+docs/en/assets/
 
 # Opencode
 .opencode/
