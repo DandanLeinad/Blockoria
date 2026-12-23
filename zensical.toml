@@ -75,14 +75,31 @@ features = [
 repo = "fontawesome/brands/github"
 
 [[project.theme.palette]]
-scheme = "default"
-toggle.icon = "lucide/sun"
-toggle.name = "Alternar para modo escuro"
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Usar tema claro"
 
 [[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Usar tema escuro"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 toggle.icon = "lucide/moon"
-toggle.name = "Alternar para modo claro"
+toggle.name = "Seguir o sistema"
+
+[[project.extra.alternate]]
+name = "Português"
+link = "/Blockoria/"
+lang = "pt-BR"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/Blockoria/en/"
+lang = "en"
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
