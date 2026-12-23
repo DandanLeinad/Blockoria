@@ -6,38 +6,64 @@ icon: lucide/download
 
 > Guia para usuários finais: como baixar, instalar e executar o Blockoria pela primeira vez.
 
+!!! warning "Projeto em desenvolvimento"
+    O Blockoria **ainda não possui releases/binários prontos** (`.msi`, `.exe`, `.zip`).
+    Está em desenvolvimento ativo — para usar, compile e rode localmente (veja abaixo).
+    Não há releases na página do GitHub; ignore links de download por enquanto.
+
 ## Requisitos
 
 - Windows 10 (versão 1903 ou superior) ou Windows 11
 - Minecraft Bedrock Edition instalado (pela Microsoft Store)
 - Pelo menos um mundo criado no Minecraft
+- **Rust toolchain** (stable) + **Bun** — veja [Configuração de desenvolvimento](../development/testing.md#frontend-typescript)
 
-## Baixar
+## Como rodar (desenvolvimento)
 
-1. Acesse a página de [Releases no GitHub](https://github.com/DandanLeinad/blockoria/releases)
-2. Baixe o arquivo `Blockoria_<versao>_x64_en-US.msi` (ou `.exe` se disponível)
-3. Execute o instalador e siga as telas padrão
+```bash
+# 1. Clone o repositório
+git clone https://github.com/DandanLeinad/blockoria.git
+cd blockoria
 
-!!! note "Sem instalador assinado"
-    O Blockoria é um projeto open-source sem certificado de assinatura de código. O Windows SmartScreen pode avisar "O Windows protegeu o seu PC". Clique em "Mais informações" → "Executar mesmo assim".
+# 2. Instale dependências do frontend
+cd app && bun install && cd ..
+
+# 3. Rode em modo desenvolvimento (compila Rust + sobe frontend Vite + abre janela Tauri)
+cargo tauri dev
+```
+
+> O comando `cargo tauri dev` compila o backend Rust, sobe o Vite dev server (porta 1420) e abre a janela Tauri com hot-reload no frontend.
+
+## Build de produção (gera binários)
+
+```bash
+# Gera instalador .msi / .exe em src-tauri/target/release/bundle/
+cargo tauri build
+```
+
+> O build de produção gera instalador `.msi` (Windows) em `src-tauri/target/release/bundle/msi/`.
+> **Ainda não há releases publicados** — rode `cargo tauri build` localmente se quiser testar o instalador.
 
 ## Primeiro uso
 
-1. Abra o Blockoria pelo menu Iniciar ou atalho na área de trabalho
+1. Abra o Blockoria (via `cargo tauri dev` ou instalador `.msi` gerado)
 2. Na tela inicial, a lista de mundos será carregada automaticamente
 3. Se nenhum mundo aparecer:
    - Verifique se o Minecraft Bedrock está instalado
    - Confira se existem mundos criados no jogo
    - Clique em **Atualizar** (ícone de seta circular) no canto superior direito
 
-## Onde ficam os arquivos
+## Onde ficam os arquivos (durante desenvolvimento)
 
-| Item | Localização |
-|------|-------------|
-| Executável | `%LOCALAPPDATA%\Blockoria\` (instalação por usuário) |
-| Configuração | `%APPDATA%\Blockoria\config.toml` |
-| Backups | `%APPDATA%\Blockoria\backups\` |
-| Logs | Console (não há arquivo de log persistente) |
+> **Atualmente (desenvolvimento):** o app roda via `cargo tauri dev` e armazena dados em:
+> `C:\Users\<seu_usuario>\AppData\Roaming\Blockoria\` (ou `%APPDATA%\Blockoria\`)
+> - `config.toml` — configuração (tema, etc.)
+> - `backups/` — backups dos mundos
+
+> **Executável (dev `cargo tauri dev`):** `src-tauri/target/debug/blockoria-tauri.exe`
+
+> **No futuro (instalador .msi):** o executável instalado vai para `%LOCALAPPDATA%\Programs\Blockoria\` (padrão Tauri/MSI).
+> Configuração e backups **sempre** vão em `%APPDATA%\Blockoria\` (Roaming), independente de como o app foi instalado.
 
 ## Desinstalação
 
