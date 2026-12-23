@@ -35,3 +35,5 @@ O Blockoria está em desenvolvimento ativo. A **restauração sobrescreve os arq
 ---
 
 **Licença:** AGPL-3.0-or-later — [Código no GitHub](https://github.com/DandanLeinad/blockoria)
+
+**Mantenedor:** Daniel Silva — [danielcontato.dev@gmail.com](mailto:danielcontato.dev@gmail.com)
