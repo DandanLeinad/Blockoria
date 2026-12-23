@@ -321,5 +321,5 @@ cargo test                    # Backend (237 passed)
 - [SDD Specs](specs/) — 01–04 telas, 05 NBT, 06 Toast, **07 Tratamento de Erros**
 - [BDD Features](../tests/features/) — Cenários Gherkin
 - [ADR-0001: Taxonomia de erros](../adr/0001-error-taxonomy.md)
-- [Domain Docs](../develop/domain.md) · [Application Docs](../develop/application.md)
+- [Domain Docs](../development/domain.md) · [Application Docs](../development/application.md)
 - [Tauri v2](https://tauri.app/v2/) · [React Router v7](https://reactrouter.com/) · [Tailwind v4](https://tailwindcss.com/docs) · [shadcn/ui](https://ui.shadcn.com/)

@@ -154,4 +154,4 @@ Os commands Tauri em `src-tauri/src/lib.rs` chamam diretamente estes use cases:
 
 > **Nota**: Os commands `cmd_get_config`, `cmd_save_config` (acessam `Config` no `AppState`) e `cmd_feature_flags` (resolve `Flag::ALL`) não passam por use cases — configuração e flags são concern de infraestrutura/adapter, não regra de negócio.
 
-> **Erros no IPC**: os commands serializam `ApplicationError` como objeto `{ "code", "message" }` (`CommandError`, spec 07 RF-03) — codes `not_found|validation|storage|config|unknown`, mapeando 1:1 as categorias. O frontend traduz `code` para PT-BR (veja [`frontend.md`](../develop/frontend.md)).
+> **Erros no IPC**: os commands serializam `ApplicationError` como objeto `{ "code", "message" }` (`CommandError`, spec 07 RF-03) — codes `not_found|validation|storage|config|unknown`, mapeando 1:1 as categorias. O frontend traduz `code` para PT-BR (veja [`frontend.md`](../development/frontend.md)).

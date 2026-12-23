@@ -45,4 +45,4 @@ Use "Adicionar ou remover programas" do Windows e procure por "Blockoria". A des
 
 ---
 
-**Próximo:** [Backup e restauração](backup.md) — criar, listar, restaurar, apagar, abrir pasta.
+**Próximo:** [Backup e restauração](backup-and-restore.md) — criar, listar, restaurar, apagar, abrir pasta.

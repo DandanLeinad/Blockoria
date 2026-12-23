@@ -112,4 +112,4 @@ O parser NBT não conseguiu ler o `level.dat` (corrompido ou formato inesperado)
 
 ---
 
-**Anterior:** [Backup e restauração](backup.md) | **Início:** [Instalação](installation.md)
+**Anterior:** [Backup e restauração](backup-and-restore.md) | **Início:** [Instalação](installation.md)

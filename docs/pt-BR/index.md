@@ -28,9 +28,9 @@ O Blockoria está em desenvolvimento ativo. A **restauração sobrescreve os arq
 
 ## Primeiros passos
 
-- [Instalação](use/installation.md) — baixar, requisitos e primeiro uso
-- [Backup e restauração](use/backup.md) — criar, listar, restaurar, apagar, abrir pasta
-- [Desenvolver](develop/architecture.md) — arquitetura, domínio, aplicação, frontend
+- [Instalação](user/installation.md) — baixar, requisitos e primeiro uso
+- [Backup e restauração](user/backup-and-restore.md) — criar, listar, restaurar, apagar, abrir pasta
+- [Desenvolver](development/architecture.md) — arquitetura, domínio, aplicação, frontend
 
 ---
 

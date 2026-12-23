@@ -6,23 +6,28 @@ site_author = "DandanLeinad"
 site_url = "https://dandanleinad.github.io/Blockoria/"
 repo_url = "https://github.com/DandanLeinad/Blockoria"
 repo_name = "DandanLeinad/Blockoria"
-edit_uri = "edit/main/docs/"
-copyright = "Copyright &copy; 2026 DandanLeinad"
+edit_uri = "edit/main/docs/pt-BR/"
+copyright = """
+Copyright &copy; 2026 DandanLeinad<br>
+<strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+"""
+docs_dir = "docs/pt-BR"
+site_dir = "site"
 
 nav = [
   { "Início" = "index.md" },
   { "Usar" = [
-    { "Instalação" = "use/installation.md" },
-    { "Backup e restauração" = "use/backup.md" },
-    { "Problemas comuns" = "use/troubleshooting.md" },
+    { "Instalação" = "user/installation.md" },
+    { "Backup e restauração" = "user/backup-and-restore.md" },
+    { "Problemas comuns" = "user/troubleshooting.md" },
   ] },
   { "Desenvolver" = [
-    { "Arquitetura" = "develop/architecture.md" },
-    { "Domínio" = "develop/domain.md" },
-    { "Aplicação" = "develop/application.md" },
-    { "Infraestrutura" = "develop/infrastructure.md" },
-    { "Front-end" = "develop/frontend.md" },
-    { "Testes" = "develop/testing.md" },
+    { "Arquitetura" = "development/architecture.md" },
+    { "Domínio" = "development/domain.md" },
+    { "Aplicação" = "development/application.md" },
+    { "Infraestrutura" = "development/infrastructure.md" },
+    { "Front-end" = "development/frontend.md" },
+    { "Testes" = "development/testing.md" },
   ] },
   { "Projeto" = [
     { "Decisões (ADRs)" = [
