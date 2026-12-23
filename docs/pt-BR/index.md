@@ -14,7 +14,7 @@ hide:
     **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
     Este é um projeto open-source independente, desenvolvido como hobby/estudo.
 
-!!! warning "⚠️ Desenvolvimento Inicial — Risco na Restauração"
+!!! warning "Desenvolvimento Inicial — Risco na Restauração"
     O Blockoria está em desenvolvimento ativo. A **restauração sobrescreve os arquivos do mundo** sem criar cópia de segurança prévia e **não remove arquivos novos** que existam no destino. Faça seus próprios backups manuais antes de restaurar.
 
 ## O que faz
