@@ -10,11 +10,11 @@ hide:
 > Backup manager for **Minecraft Bedrock Edition** worlds on Windows 10/11.
 > Native GUI, versioned backups, direct restore.
 
-!!! warning "⚠️ Legal Notice"
+!!! warning "Legal Notice"
     **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
     This is an independent open-source project, developed as hobby/study.
 
-!!! warning "⚠️ Early Development — Restore Risk"
+!!! warning "Early Development — Restore Risk"
     Blockoria is in active development. **Restore overwrites world files** without creating a safety copy first and **does not remove new files** that exist in the destination. Make your own manual backups before restoring.
 
 ## What it does
