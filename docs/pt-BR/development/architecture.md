@@ -114,7 +114,7 @@ flowchart TB
 - NBT Parser — LE-NBT parser para `level.dat` (extraí `WorldVersion`)
 
 ### Driving Adapter (`src-tauri`)
-- Tauri Commands (`src-tauri/src/lib.rs`) — 8 commands IPC
+- Tauri Commands (`src-tauri/src/lib.rs`) — 9 commands IPC
 - Chama use cases diretamente
 - Serializa `ApplicationError` → `{ "code", "message" }` (spec 07)
 
