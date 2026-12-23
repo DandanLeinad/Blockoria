@@ -20,18 +20,21 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "latest"
-      - name: Copy shared assets for pt-BR
+      - name: Copy shared assets
         run: |
-          mkdir -p docs/pt-BR/assets
-          cp -r docs/assets/* docs/pt-BR/assets/
-      - name: Copy shared assets for en
-        run: |
-          mkdir -p docs/en/assets
-          cp -r docs/assets/* docs/en/assets/
+          for lang in pt-BR en; do
+            mkdir -p "docs/$lang/assets"
+            cp -r docs/assets/. "docs/$lang/assets/"
+          done
       - name: Build pt-BR
         run: uvx zensical@latest build --clean --strict
       - name: Build en
         run: uvx zensical@latest build -f zensical.en.toml --clean --strict
+      - name: Redirect root to pt-BR
+        run: |
+          echo '<meta charset="utf-8">' > site/index.html
+          echo '<meta http-equiv="refresh"' >> site/index.html
+          echo 'content="0; url=/Blockoria/pt-br/"' >> site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

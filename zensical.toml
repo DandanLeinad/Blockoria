@@ -11,8 +11,10 @@ copyright = """
 Copyright &copy; 2026 DandanLeinad<br>
 <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
 """
-docs_dir = "docs/pt-BR"
-site_dir = "site/pt-BR"
+docs_dir = "docs/pt-br"
+site_dir = "site/pt-br"
+extra_css = ["assets/stylesheets/extra.css"]
+extra_javascript = ["assets/javascripts/local-language-switch.js"]
 
 nav = [
   { "Início" = "index.md" },

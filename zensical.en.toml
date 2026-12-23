@@ -13,6 +13,8 @@ Copyright &copy; 2026 DandanLeinad<br>
 """
 docs_dir = "docs/en"
 site_dir = "site/en"
+extra_css = ["assets/stylesheets/extra.css"]
+extra_javascript = ["assets/javascripts/local-language-switch.js"]
 
 nav = [
   { "Home" = "index.md" },

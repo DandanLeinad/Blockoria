@@ -1,0 +1,15 @@
+.md-select__link[hreflang]::before {
+  content: "";
+  display: inline-block;
+  width: 1.2em;
+  height: 0.9em;
+  margin-right: 0.5em;
+  vertical-align: -0.1em;
+  background: center / contain no-repeat;
+}
+.md-select__link[hreflang="pt-BR"]::before {
+  background-image: url("../flags/flag-brazil.svg");
+}
+.md-select__link[hreflang="en"]::before {
+  background-image: url("../flags/flag-us-outlying-islands.svg");
+}
