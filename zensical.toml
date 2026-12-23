@@ -3,7 +3,7 @@
 site_name = "Blockoria"
 site_description = "Gerenciador de backups de mundos Minecraft Bedrock Edition."
 site_author = "DandanLeinad"
-site_url = "https://dandanleinad.github.io/Blockoria/"
+site_url = "https://dandanleinad.github.io/Blockoria/pt-br/"
 repo_url = "https://github.com/DandanLeinad/Blockoria"
 repo_name = "DandanLeinad/Blockoria"
 edit_uri = "edit/main/docs/pt-BR/"
@@ -12,7 +12,7 @@ Copyright &copy; 2026 DandanLeinad<br>
 <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
 """
 docs_dir = "docs/pt-BR"
-site_dir = "site"
+site_dir = "site/pt-BR"
 
 nav = [
   { "Início" = "index.md" },
@@ -93,7 +93,7 @@ toggle.name = "Seguir o sistema"
 
 [[project.extra.alternate]]
 name = "Português"
-link = "/Blockoria/"
+link = "/Blockoria/pt-br/"
 lang = "pt-BR"
 
 [[project.extra.alternate]]

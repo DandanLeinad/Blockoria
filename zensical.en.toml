@@ -21,7 +21,7 @@ nav = [
     { "Backup and restore" = "user/backup-and-restore.md" },
     { "Troubleshooting" = "user/troubleshooting.md" },
   ] },
-  { "Developers (pt-BR)" = "https://dandanleinad.github.io/Blockoria/development/architecture/" },
+  { "Developers (pt-BR)" = "https://dandanleinad.github.io/Blockoria/pt-br/development/architecture/" },
   { "Changelog" = "https://github.com/DandanLeinad/Blockoria/blob/main/CHANGELOG.md" },
 ]
 
@@ -70,7 +70,7 @@ toggle.name = "Follow system"
 
 [[project.extra.alternate]]
 name = "Português"
-link = "/Blockoria/"
+link = "/Blockoria/pt-br/"
 lang = "pt-BR"
 
 [[project.extra.alternate]]
