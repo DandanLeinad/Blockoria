@@ -7,12 +7,14 @@ SERVERS = [
         "host": "localhost",
         "port": 8000,
         "config": "zensical.toml",
+        "path": "/Blockoria/pt-br/",
     },
     {
         "label": "EN",
         "host": "localhost",
         "port": 8001,
         "config": "zensical.en.toml",
+        "path": "/Blockoria/en/",
     },
 ]
 
@@ -29,14 +31,12 @@ async def run_server(server: dict) -> asyncio.subprocess.Process:
     host = server["host"]
     port = server["port"]
     config = server["config"]
+    path = server["path"]
 
     if not is_port_available(host, port):
         raise RuntimeError(f"{label}: port {port} is already in use.")
 
-    cmd = [
-        "zensical",
-        "serve",
-    ]
+    cmd = ["zensical", "serve"]
 
     if config != "zensical.toml":
         cmd.extend(["-f", config])
@@ -49,7 +49,7 @@ async def run_server(server: dict) -> asyncio.subprocess.Process:
         stderr=asyncio.subprocess.STDOUT,
     )
 
-    print(f"[INFO] {label} server started: http://{host}:{port}/")
+    print(f"[INFO] {label} server started: http://{host}:{port}{path}")
     return process
 
 
