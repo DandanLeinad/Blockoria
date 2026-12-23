@@ -17,5 +17,5 @@ Lista de especificações por feature, numeradas na ordem de implementação.
 | [07](07-error-handling.md) | Tratamento de Erros — Taxonomia, Contrato IPC e UX | ✅ Implementada | `ApplicationError`, `CommandError`, `tauriError.ts` |
 | [08](08-feature-flags.md) | Feature Flags — Mecanismo e Ciclo de Vida | ✅ Implementada | `FeatureFlags`, `CodeFeatureFlags`, `cmd_feature_flags` |
 
-> **Convenção:** NN-<kebab-name>.md ↔ `tests/features/NN-<kebab-name>.feature` (BDD).
+> **Convenção:** NN-<kebab-name>.md ↔ [`tests/features/NN-<kebab-name>.feature`](https://github.com/DandanLeinad/blockoria/tree/main/tests/features) (BDD).
 > Status: ✅ Implementada | 🔄 Em progresso | 📋 Proposta | ❌ Substituída.

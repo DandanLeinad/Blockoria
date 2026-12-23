@@ -84,5 +84,5 @@ concretos selaram a rejeição:
 ## Referências
 
 - Spec: [`docs/specs/08-feature-flags.md`](../specs/08-feature-flags.md)
-- BDD: [`tests/features/08-feature-flags.feature`](../../tests/features/08-feature-flags.feature)
+- BDD: [`tests/features/08-feature-flags.feature`](https://github.com/DandanLeinad/blockoria/blob/main/tests/features/08-feature-flags.feature)
 - AGENTS.md — seção "Trunk-based development e feature flags"
