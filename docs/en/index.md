@@ -31,6 +31,8 @@ hide:
 - [Installation](user/installation.md) — download, requirements, first run
 - [Backup and restore](user/backup-and-restore.md) — create, list, restore, delete, open folder
 
+Developer documentation (architecture, specs, ADRs) is available only in Portuguese.
+
 ---
 
 **License:** AGPL-3.0-or-later — [Code on GitHub](https://github.com/DandanLeinad/blockoria)

@@ -4,7 +4,7 @@
 
 **Back up and restore your Minecraft Bedrock worlds on Windows.**
 
-**English** · [Português](README.pt-BR.md) · [Documentation (pt-BR)](https://dandanleinad.github.io/Blockoria/)
+**English** · [Português](README.pt-BR.md) · [Documentation (en)](https://dandanleinad.github.io/Blockoria/en/)
 
 [![CI](https://github.com/DandanLeinad/Blockoria/actions/workflows/ci.yml/badge.svg)](https://github.com/DandanLeinad/Blockoria/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
@@ -72,7 +72,7 @@ cargo test --workspace     # backend
 bun run --cwd app test     # frontend
 ```
 
-More in the [documentation](https://dandanleinad.github.io/Blockoria/) and the [changelog](CHANGELOG.md).
+More in the [documentation (en)](https://dandanleinad.github.io/Blockoria/en/) and the [changelog](CHANGELOG.md).
 
 ## License
 
