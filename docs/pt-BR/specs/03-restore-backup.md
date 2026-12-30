@@ -86,41 +86,39 @@ interface RestoreBackupResponseDto {
 ## UI/UX
 
 ### Layout - Lista de Backups
-```
-┌─────────────────────────────────────┐
-│ ← Voltar    Backups: Mundo X        │
-├─────────────────────────────────────┤
-│                                     │
-│ ┌─────────────────────────────────┐ │
-│ │ 2026-09-11 14:30:00             │ │  card por backup
-│ │ Versão: 1.21.120.0              │ │
-│ │ [Restaurar]                     │ │
-│ └─────────────────────────────────┘ │
-│                                     │
-│ ┌─────────────────────────────────┐ │
-│ │ 2026-09-10 08:15:00             │ │
-│ │ Versão: 1.21.110.2              │ │
-│ │ [Restaurar]                     │ │
-│ └─────────────────────────────────┘ │
-│                                     │
-└─────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Page["Backups: Mundo X"]
+        Header["← Voltar    Backups: Mundo X"]
+
+        subgraph Card1["Card — Backup"]
+            B1["2026-09-11 14:30:00<br/>Versão: 1.21.120.0<br/>[Restaurar]"]
+        end
+
+        subgraph Card2["Card — Backup"]
+            B2["2026-09-10 08:15:00<br/>Versão: 1.21.110.2<br/>[Restaurar]"]
+        end
+    end
+
+    Page --> Header
+    Page --> Card1
+    Page --> Card2
 ```
 
 ### Modal de Confirmação
-```
-┌─────────────────────────────────────┐
-│ ⚠️  Confirmar Restauração           │
-├─────────────────────────────────────┤
-│                                     │
-│ Isso substituirá TODOS os arquivos  │
-│ do mundo "Mundo Sobrevivência"      │
-│ pelo backup de 2026-09-11 14:30:00. │
-│                                     │
-│ Esta ação NÃO PODE ser desfeita.    │
-│                                     │
-│        [Cancelar]  [Restaurar]      │
-│                                     │
-└─────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Modal["Confirmar Restauração"]
+        Warning["⚠️ Confirmar Restauração"]
+        Msg["Isso substituirá TODOS os arquivos<br/>do mundo 'Mundo Sobrevivência'<br/>pelo backup de 2026-09-11 14:30:00."]
+        Irreversible["Esta ação NÃO PODE ser desfeita."]
+        Actions["[Cancelar]      [Restaurar]"]
+    end
+
+    Modal --> Warning
+    Modal --> Msg
+    Modal --> Irreversible
+    Modal --> Actions
 ```
 
 ## Critérios de Aceite

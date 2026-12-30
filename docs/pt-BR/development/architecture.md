@@ -10,45 +10,10 @@ icon: lucide/git-branch
 
 O Blockoria segue **arquitetura hexagonal** (ports and adapters) com separação estrita de camadas:
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      Driving Adapter                         │
-│  Tauri Commands (src-tauri/src/lib.rs)                       │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ calls
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Application Layer                         │
-│  blockoria-application                                       │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
-│  │ Use Cases   │  │ Ports       │  │ FeatureFlags        │  │
-│  │ (5)         │  │ (Traits)    │  │ (spec 08)           │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ depends on
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      Domain Layer                            │
-│  blockoria-domain (zero deps)                                │
-│  VOs, Entities, Aggregates, DomainError                      │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ implemented by
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│                  Driven Adapter (Infrastructure)             │
-│  blockoria-infrastructure                                    │
-│  ┌─────────────────────┐ ┌─────────────┐ ┌──────────────┐    │
-│  │ FileWorldRepository │ │ FileBackup  │ │ Config / NBT │    │
-│  │ implements          │ │ Repository  │ │ Parser       │    │
-│  │ WorldRepository     │ │ implements  │ │ (level.dat)  │    │
-│  └─────────────────────┘ └─────────────┘ └──────────────┘    │
-└─────────────────────────────────────────────────────────────┘
-```
-
 ```mermaid
 flowchart TB
     subgraph Driving["Driving Adapter"]
-        Tauri["Tauri Commands<br/>(src-tauri)"]
+        Tauri["Tauri Commands<br/>(src-tauri/src/lib.rs)"]
     end
 
     subgraph App["Application Layer<br/>blockoria-application"]
@@ -70,17 +35,17 @@ flowchart TB
         NBT["NBT Parser<br/>(level.dat)"]
     end
 
-    Tauri -->|chama| UC
-    UC -->|usa| Ports
-    UC -->|usa| FF
+    Tauri -->|calls| UC
+    UC -->|uses| Ports
+    UC -->|uses| FF
     Ports -.->|define| Domain
     FF -.->|define| Domain
     Domain <-.->|define| Ports
-    Ports -->|implementa| FWRepo
-    Ports -->|implementa| FBRepo
-    FWRepo -->|usa| Config
-    FWRepo -->|usa| NBT
-    FBRepo -->|usa| Config
+    Ports -->|implements| FWRepo
+    Ports -->|implements| FBRepo
+    FWRepo -->|uses| Config
+    FWRepo -->|uses| NBT
+    FBRepo -->|uses| Config
 ```
 
 ## Regra de Dependência

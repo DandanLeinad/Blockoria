@@ -124,13 +124,17 @@ export interface ToastContextValue {
 ## UI/UX
 
 ### Toast Individual
-```
-┌─────────────────────────────────────────────┐
-│ ██████████████████████████████████████████  │ ← Progress bar (top)
-├─────────────────────────────────────────────┤
-│ [Icon]  Mensagem do toast aqui...       [X] │
-│              [Action Button]                │ ← opcional
-└─────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Toast["Toast Individual"]
+        Progress["██████████████████████████████████████████<br/>Progress bar (top)"]
+        Content["[Icon]  Mensagem do toast aqui...   [X]"]
+        Action["[Action Button]<br/>opcional"]
+    end
+
+    Toast --> Progress
+    Toast --> Content
+    Toast --> Action
 ```
 
 - Border-left colorido por tipo (success=green, error=red, info=blue, warning=amber)
@@ -138,18 +142,19 @@ export interface ToastContextValue {
 - Shadow: `shadow-lg`
 
 ### Container Positions
-```
-top-left          top-center          top-right
-  ┌─────┐           ┌─────┐           ┌─────┐
-  │ ▼ 1 │           │ ▼ 1 │           │ ▼ 1 │
-  │ ▼ 2 │           │ ▼ 2 │           │ ▼ 2 │
-  └─────┘           └─────┘           └─────┘
+```mermaid
+flowchart LR
+    subgraph Top["Top"]
+        TL["top-left<br/>┌─────┐<br/>│ ▼ 1 │<br/>│ ▼ 2 │<br/>└─────┘"]
+        TC["top-center<br/>┌─────┐<br/>│ ▼ 1 │<br/>│ ▼ 2 │<br/>└─────┘"]
+        TR["top-right<br/>┌─────┐<br/>│ ▼ 1 │<br/>│ ▼ 2 │<br/>└─────┘"]
+    end
 
-bottom-left       bottom-center       bottom-right
-  ┌─────┐           ┌─────┐           ┌─────┐
-  │ ▲ 1 │           │ ▲ 1 │           │ ▲ 1 │
-  │ ▲ 2 │           │ ▲ 2 │           │ ▲ 2 │
-  └─────┘           └─────┘           └─────┘
+    subgraph Bottom["Bottom"]
+        BL["bottom-left<br/>┌─────┐<br/>│ ▲ 1 │<br/>│ ▲ 2 │<br/>└─────┘"]
+        BC["bottom-center<br/>┌─────┐<br/>│ ▲ 1 │<br/>│ ▲ 2 │<br/>└─────┘"]
+        BR["bottom-right<br/>┌─────┐<br/>│ ▲ 1 │<br/>│ ▲ 2 │<br/>└─────┘"]
+    end
 ```
 
 ---

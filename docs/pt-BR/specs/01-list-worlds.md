@@ -61,24 +61,26 @@ interface WorldSummaryDto {
 ## UI/UX
 
 ### Layout
-```
-┌─────────────────────────────────────┐
-│ Blockoria                           │
-├─────────────────────────────────────┤
-│ [🔄] Carregando...                  │  (loading)
-│                                     │
-│ ┌─────────────────────────────────┐ │
-│ │ 📁 Meu Mundo Sobrevivência      │ │  card por mundo
-│ │ Versão: 1.21.120.0              │ │
-│ │ [Compartilhado]                 │ │
-│ └─────────────────────────────────┘ │
-│                                     │
-│ ┌─────────────────────────────────┐ │
-│ │ 📁 Creative World               │ │
-│ │ Versão: 1.20.80.1               │ │
-│ │ Conta: abc123...                │ │
-│ └─────────────────────────────────┘ │
-└─────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph App["Blockoria"]
+        Loading["[🔄] Carregando...<br/>(loading)"]
+
+        subgraph WorldList["Lista de Mundos"]
+            subgraph Card1["Card — Mundo"]
+                W1["📁 Meu Mundo Sobrevivência<br/>Versão: 1.21.120.0<br/>[Compartilhado]"]
+            end
+
+            subgraph Card2["Card — Mundo"]
+                W2["📁 Creative World<br/>Versão: 1.20.80.1<br/>Conta: abc123..."]
+            end
+        end
+    end
+
+    App --> Loading
+    App --> WorldList
+    WorldList --> Card1
+    WorldList --> Card2
 ```
 
 ### Componentes sugeridos

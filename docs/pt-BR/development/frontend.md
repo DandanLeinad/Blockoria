@@ -10,34 +10,26 @@ icon: lucide/monitor
 
 O frontend é um **driving adapter** na arquitetura hexagonal:
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                    React + TypeScript                         │
-│  ┌─────────────┐  ┌──────────────┐  ┌────────────────────┐  │
-│  │ WorldList   │  │ CreateBackup │  │ ListBackups        │  │
-│  │ (Tela 1)    │  │ (Tela 2)     │  │ (Tela 3)           │  │
-│  └──────┬──────┘  └──────┬───────┘  └─────────┬──────────┘  │
-│         │                │                    │             │
-│         ▼                ▼                    ▼             │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │              React Router v7                        │   │
-│  │  - Nested routes (/world/:folderName/...)           │   │
-│  │  - errorElement (RouteError captura erros de rota)  │   │
-│  │  - useNavigate, useParams                          │   │
-│  └──────────────────────┬──────────────────────┘   │
-│                         │                                    │
-│         invoke()        │         Tauri IPC                  │
-└─────────────────────────┼────────────────────────────────────┘
-                           ▼
-               ┌─────────────────────────┐
-               │      Tauri Commands     │
-               │  (src-tauri/src/lib.rs) │
-               └───────────┬─────────────┘
-                           ▼
-               ┌─────────────────────────┐
-               │    blockoria-application│
-               │      (Use Cases)        │
-               └─────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Frontend["React + TypeScript"]
+        subgraph Screens["Screens"]
+            WL["WorldList<br/>(Tela 1)"]
+            CB["CreateBackup<br/>(Tela 2)"]
+            LB["ListBackups<br/>(Tela 3)"]
+        end
+
+        subgraph Router["React Router v7<br/>Nested routes, errorElement, useNavigate, useParams"]
+        end
+
+        WL --> Router
+        CB --> Router
+        LB --> Router
+    end
+
+    Router -->|invoke()| IPC["Tauri IPC"]
+    IPC --> Tauri["Tauri Commands<br/>(src-tauri/src/lib.rs)"]
+    Tauri --> App["blockoria-application<br/>(Use Cases)"]
 ```
 
 9 comandos IPC (`cmd_list_worlds`, `cmd_create_backup`, `cmd_list_backups`, `cmd_restore_backup`, `cmd_delete_backup`, `cmd_get_backup_root`, `cmd_get_config`, `cmd_save_config`, `cmd_feature_flags`) — contratos completos na seção [Integração Tauri](#integração-tauri-ipc).

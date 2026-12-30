@@ -90,13 +90,18 @@ crates/blockoria-application/
 
 ## Arquitetura
 
-```text
-Application Layer
-    ├── ports/          # Traits (interfaces)
-    ├── use_cases/      # Lógica de negócio
-    └── util/           # Utilitários compartilhados
-         ↓ depends on
-    Domain Layer (blockoria-domain)
+```mermaid
+flowchart TD
+    subgraph App["Application Layer<br/>blockoria-application"]
+        ports["ports/ <br/>Traits (interfaces)"]
+        use_cases["use_cases/ <br/>Lógica de negócio"]
+        util["util/ <br/>Utilitários compartilhados"]
+    end
+
+    subgraph Domain["Domain Layer<br/>blockoria-domain"]
+    end
+
+    App -->|depends on| Domain
 ```
 
 A camada de aplicação **não depende de infraestrutura** (filesystem, network, etc.). Tudo externo é acessado via ports (traits) implementados na camada de infraestrutura.

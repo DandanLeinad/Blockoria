@@ -55,27 +55,31 @@ interface DeleteBackupResponseDto {
 ## UI/UX
 
 ### Na lista de backups (botão por item)
-```
-┌─────────────────────────────────────┐
-│ 2026-09-11 14:30:00    [Restaurar] [🗑️] │
-│ Versão: 1.21.120.0                   │
-└─────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Item["Item do Backup"]
+        Info["2026-09-11 14:30:00<br/>Versão: 1.21.120.0"]
+        Actions["[Restaurar]    [🗑️]"]
+    end
+
+    Item --> Info
+    Item --> Actions
 ```
 
 ### Modal de Confirmação
-```
-┌─────────────────────────────────────┐
-│ 🗑️  Confirmar Exclusão             │
-├─────────────────────────────────────┤
-│                                     │
-│ Tem certeza que deseja deletar      │
-│ o backup de 2026-09-11 14:30:00?    │
-│                                     │
-│ Esta ação NÃO PODE ser desfeita.    │
-│                                     │
-│        [Cancelar]  [Deletar]        │
-│                                     │
-└─────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Modal["Confirmar Exclusão"]
+        Warning["🗑️ Confirmar Exclusão"]
+        Msg["Tem certeza que deseja deletar<br/>o backup de 2026-09-11 14:30:00?"]
+        Irreversible["Esta ação NÃO PODE ser desfeita."]
+        Actions["[Cancelar]      [Deletar]"]
+    end
+
+    Modal --> Warning
+    Modal --> Msg
+    Modal --> Irreversible
+    Modal --> Actions
 ```
 
 ## Critérios de Aceite

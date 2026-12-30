@@ -60,17 +60,27 @@ Formato Little-Endian NBT (diferente do Java Edition que é Big-Endian).
 
 Estrutura típica do root compound:
 
-```text
-TAG_Compound("")  // root sem nome ou "Data"
-├── TAG_Int("formatVersion")           // ex: 123
-├── TAG_Int("levelVersion")            // ex: 1
-├── TAG_String("LevelName")            // "Meu Mundo"
-├── TAG_Long("RandomSeed")             // seed do mundo
-├── TAG_Int("GameType")                // 0=Survival, 1=Creative, 2=Adventure
-├── TAG_Int("lastOpenedWithVersion")[5] // TAG_Int_Array ou TAG_List de TAG_Int
-├── TAG_Long("LastPlayed")             // timestamp Unix ms
-├── TAG_Int("SpawnX"), TAG_Int("SpawnY"), TAG_Int("SpawnZ")
-└── ...outros campos
+```mermaid
+flowchart TD
+    root["TAG_Compound('')<br/>root sem nome ou 'Data'"]:::compound
+
+    root --> fv["TAG_Int('formatVersion')<br/>ex: 123"]:::int
+    root --> lv["TAG_Int('levelVersion')<br/>ex: 1"]:::int
+    root --> ln["TAG_String('LevelName')<br/>'Meu Mundo'"]:::string
+    root --> rs["TAG_Long('RandomSeed')<br/>seed do mundo"]:::long
+    root --> gt["TAG_Int('GameType')<br/>0=Survival, 1=Creative, 2=Adventure"]:::int
+    root --> lov["TAG_Int('lastOpenedWithVersion')[5]<br/>TAG_Int_Array ou TAG_List"]:::int
+    root --> lp["TAG_Long('LastPlayed')<br/>timestamp Unix ms"]:::long
+    root --> spx["TAG_Int('SpawnX')"]:::int
+    root --> spy["TAG_Int('SpawnY')"]:::int
+    root --> spz["TAG_Int('SpawnZ')"]:::int
+    root --> ot["...outros campos"]:::other
+
+    classDef compound fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef int fill:#fff3e0,stroke:#e65100,stroke-width:1px
+    classDef string fill:#f3e5f5,stroke:#4a148c,stroke-width:1px
+    classDef long fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px
+    classDef other fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5
 ```
 
 **Campo alvo inicial:** `lastOpenedWithVersion` → `WorldVersion [u16; 5]`

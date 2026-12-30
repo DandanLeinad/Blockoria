@@ -69,25 +69,28 @@ interface CreateBackupResponseDto {
 ## UI/UX
 
 ### Layout (Modal ou Página)
-```
-┌─────────────────────────────────────┐
-│ ← Voltar    Criar Backup            │
-├─────────────────────────────────────┤
-│                                     │
-│   Mundo: Mundo Sobrevivência        │
-│   Tipo: Compartilhado               │
-│   Versão: 1.21.120.0                │
-│                                     │
-│   ┌─────────────────────────────┐   │
-│   │ O backup será salvo em:     │   │
-│   │ %APPDATA%\Blockoria\backups\|   │
-│   │ \Mundo Sobrevivência\       │   │
-│   │ 2026-09-11T14-30-00Z/       │   │
-│   └─────────────────────────────┘   │
-│                                     │
-│   [Cancelar]    [Criar Backup]      │
-│                                     │
-└─────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Page["Criar Backup"]
+        Header["← Voltar          Criar Backup"]
+
+        subgraph Info["Informações do Mundo"]
+            World["Mundo: Mundo Sobrevivência<br/>Tipo: Compartilhado<br/>Versão: 1.21.120.0"]
+        end
+
+        subgraph Dest["Destino do Backup"]
+            Path["O backup será salvo em:<br/>%APPDATA%\\Blockoria\\backups\\<br/>Mundo Sobrevivência\\<br/>2026-09-11T14-30-00Z\\"]
+        end
+
+        Actions["[Cancelar]      [Criar Backup]"]
+    end
+
+    Page --> Header
+    Page --> Info
+    Page --> Dest
+    Page --> Actions
+    Info --> World
+    Dest --> Path
 ```
 
 > **Nota**: O caminho base (`%APPDATA%\Blockoria\backups`) agora vem do backend via `cmd_get_backup_root`, respeitando o `config.toml` do usuário. O timestamp é gerado no frontend (preview) e no backend (real).
