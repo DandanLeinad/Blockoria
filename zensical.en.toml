@@ -23,8 +23,32 @@ nav = [
     { "Backup and restore" = "user/backup-and-restore.md" },
     { "Troubleshooting" = "user/troubleshooting.md" },
   ] },
-  { "Developers (pt-BR)" = "https://dandanleinad.github.io/Blockoria/pt-br/development/architecture/" },
-  { "Changelog" = "https://github.com/DandanLeinad/Blockoria/blob/main/CHANGELOG.md" },
+  { "Developers" = [
+    { "Architecture" = "development/architecture.md" },
+    { "Domain" = "development/domain.md" },
+    { "Application" = "development/application.md" },
+    { "Infrastructure" = "development/infrastructure.md" },
+    { "Front-end" = "development/frontend.md" },
+    { "Tests" = "development/testing.md" },
+  ] },
+  { "Project" = [
+    { "Decisions (ADRs)" = [
+      { "ADR-0000: Template" = "adr/0000-template.md" },
+      { "ADR-0001: Error taxonomy per layer (`ApplicationError`)" = "adr/0001-error-taxonomy.md" },
+      { "ADR-0002: Feature flags with code default and debug-only override" = "adr/0002-feature-flags.md" },
+    ] },
+    { "Specifications" = [
+      { "Spec: List Worlds (Screen 1 of 3)" = "specs/01-list-worlds.md" },
+      { "Spec: Create Backup (Screen 2 of 3)" = "specs/02-create-backup.md" },
+      { "Spec: Restore Backup (Screen 3 of 3)" = "specs/03-restore-backup.md" },
+      { "Spec: Delete Backup (Screen 4 of 3 - Extra Operation)" = "specs/04-delete-backup.md" },
+      { "Spec: LE-NBT Parser for level.dat (Minecraft Bedrock)" = "specs/05-nbt-leveldat-parser.md" },
+      { "Spec: Toast Notifications System (v2)" = "specs/06-toast-notifications.md" },
+      { "Spec: Error Handling — Taxonomy, IPC Contract and UX (07)" = "specs/07-error-handling.md" },
+      { "Spec: Feature Flags — Mechanism and Lifecycle (08)" = "specs/08-feature-flags.md" },
+    ] },
+    { "Changelog" = "https://github.com/DandanLeinad/Blockoria/blob/main/CHANGELOG.md" },
+  ] },
 ]
 
 [project.theme]
