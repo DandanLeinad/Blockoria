@@ -1,0 +1,76 @@
+/* Admonitions - content inside colored box */
+.md-typeset .admonition {
+    border: none;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.md-typeset .admonition > .admonition-title {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.md-typeset .admonition > .admonition-title::before {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Warning - yellow/orange */
+.md-typeset .admonition.warning {
+    background-color: #fef3c7;
+    border-left: 4px solid #f59e0b;
+}
+
+.md-typeset .admonition.warning > .admonition-title {
+    background-color: #fde68a;
+    color: #92400e;
+}
+
+/* Danger - red */
+.md-typeset .admonition.danger {
+    background-color: #fee2e2;
+    border-left: 4px solid #ef4444;
+}
+
+.md-typeset .admonition.danger > .admonition-title {
+    background-color: #fecaca;
+    color: #991b1b;
+}
+
+/* Note - blue */
+.md-typeset .admonition.note {
+    background-color: #dbeafe;
+    border-left: 4px solid #3b82f6;
+}
+
+.md-typeset .admonition.note > .admonition-title {
+    background-color: #bfdbfe;
+    color: #1e40af;
+}
+
+/* Admonition content */
+.md-typeset .admonition > p,
+.md-typeset .admonition > ul,
+.md-typeset .admonition > ol {
+    padding: 1rem;
+    margin: 0;
+    color: inherit;
+}
+
+/* Icons in admonitions */
+.md-typeset .admonition.warning > .admonition-title::before {
+    content: "⚠";
+}
+
+.md-typeset .admonition.danger > .admonition-title::before {
+    content: "⚠";
+}
+
+.md-typeset .admonition.note > .admonition-title::before {
+    content: "ℹ";
+}

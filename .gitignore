@@ -3,6 +3,14 @@
 
 # Zensical
 site/
+docs/pt-BR/assets/
+docs/en/assets/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
 
 # Opencode
 .opencode/

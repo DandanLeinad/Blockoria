@@ -3,6 +3,7 @@ name: Documentation
 on:  # yamllint disable-line rule:truthy
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
@@ -16,11 +17,24 @@ jobs:
     steps:
       - uses: actions/configure-pages@v6
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: 3.x
-      - run: pip install zensical
-      - run: zensical build --clean
+          version: "latest"
+      - name: Copy shared assets
+        run: |
+          for lang in pt-BR en; do
+            mkdir -p "docs/$lang/assets"
+            cp -r docs/assets/. "docs/$lang/assets/"
+          done
+      - name: Build pt-BR
+        run: uvx zensical@latest build --clean --strict
+      - name: Build en
+        run: uvx zensical@latest build -f zensical.en.toml --clean --strict
+      - name: Redirect root to pt-BR
+        run: |
+          echo '<meta charset="utf-8">' > site/index.html
+          echo '<meta http-equiv="refresh"' >> site/index.html
+          echo 'content="0; url=/Blockoria/pt-br/"' >> site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
