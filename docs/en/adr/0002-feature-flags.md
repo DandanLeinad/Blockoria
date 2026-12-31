@@ -50,8 +50,8 @@ problems sealed the rejection:
 5. **Frontend read-only.** `cmd_feature_flags` delivers the resolved map
    (`{ "<name>": bool }`) of all known flags. No `VITE_*`, no flag store on front.
 6. **No runtime toggle.** Flags are not settings: changing flag in dev = env var
-   + restart. No `set` command exists.
-7. **Cargo features remain another tool** (compile-time,
+7. restart. No `set` command exists.
+8. **Cargo features remain another tool** (compile-time,
    build variants) — AGENTS.md separation stands.
 
 ## Consequences
@@ -71,13 +71,13 @@ problems sealed the rejection:
 
 ## Alternatives Considered
 
-| Alternative | Why rejected |
-|-------------|--------------|
-| Flag state in `config.toml` (`%APPDATA%`) | End user edits the file; `cmd_save_config` could erase flags; invalid TOML crashes entire config; dev and installed app share same file |
+| Alternative                                                           | Why rejected                                                                                                                                 |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Flag state in `config.toml` (`%APPDATA%`)                             | End user edits the file; `cmd_save_config` could erase flags; invalid TOML crashes entire config; dev and installed app share same file      |
 | Cargo features per flag (`cargo tauri dev --features orphan_restore`) | CI matrix, two compilations to test on/off, and conflicts with AGENTS.md separation (Cargo features = compile-time, feature flags = runtime) |
-| Edit `default_enabled()` constant on branch | Zero mechanism, but easy to commit enabled by mistake — the worst error in a flow where flag exists to never go live on `main` |
-| Env var read also in release | End user could turn on incomplete work |
-| `strum`/EnumIter to derive `Flag::ALL` | New dependency for two lines |
+| Edit `default_enabled()` constant on branch                           | Zero mechanism, but easy to commit enabled by mistake — the worst error in a flow where flag exists to never go live on `main`               |
+| Env var read also in release                                          | End user could turn on incomplete work                                                                                                       |
+| `strum`/EnumIter to derive `Flag::ALL`                                | New dependency for two lines                                                                                                                 |
 
 ## References
 

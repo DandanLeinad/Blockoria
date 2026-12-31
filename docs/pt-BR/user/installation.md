@@ -7,6 +7,7 @@ icon: lucide/download
 > Guia para usuários finais: como baixar, instalar e executar o Blockoria pela primeira vez.
 
 !!! warning "Projeto em desenvolvimento"
+
     O Blockoria **ainda não possui releases/binários prontos** (`.msi`, `.exe`, `.zip`).
     Está em desenvolvimento ativo — para usar, compile e rode localmente (veja abaixo).
     Não há releases na página do GitHub; ignore links de download por enquanto.
@@ -20,7 +21,7 @@ icon: lucide/download
 
 ## Como rodar (desenvolvimento)
 
-```bash
+``` bash
 # 1. Clone o repositório
 git clone https://github.com/DandanLeinad/blockoria.git
 cd blockoria
@@ -36,7 +37,7 @@ cargo tauri dev
 
 ## Build de produção (gera binários)
 
-```bash
+``` bash
 # Gera instalador .msi / .exe em src-tauri/target/release/bundle/
 cargo tauri build
 ```
@@ -49,9 +50,9 @@ cargo tauri build
 1. Abra o Blockoria (via `cargo tauri dev` ou instalador `.msi` gerado)
 2. Na tela inicial, a lista de mundos será carregada automaticamente
 3. Se nenhum mundo aparecer:
-   - Verifique se o Minecraft Bedrock está instalado
-   - Confira se existem mundos criados no jogo
-   - Clique em **Atualizar** (ícone de seta circular) no canto superior direito
+4. Verifique se o Minecraft Bedrock está instalado
+5. Confira se existem mundos criados no jogo
+6. Clique em **Atualizar** (ícone de seta circular) no canto superior direito
 
 ## Onde ficam os arquivos (durante desenvolvimento)
 

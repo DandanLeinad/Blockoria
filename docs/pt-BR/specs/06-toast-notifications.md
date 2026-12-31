@@ -6,6 +6,7 @@ status: Implementada
 # Spec: Toast Notifications System (v2)
 
 ## Visão Geral
+
 Sistema de toast notifications robusto, acessível e configurável para substituir a implementação básica atual.
 
 ---
@@ -13,23 +14,27 @@ Sistema de toast notifications robusto, acessível e configurável para substitu
 ## Requisitos Funcionais
 
 ### RF-01: Toast Container com Stack
+
 - **Dado** que múltiplos toasts são criados em sequência
 - **Quando** renderizados
 - **Então** devem empilhar verticalmente com gap de 8px
 - **E** máximo 5 toasts visíveis simultaneamente (FIFO: remove o mais antigo)
 
 ### RF-02: Animações de Entrada e Saída
+
 - **Entrada**: `slide-in` (translateX 100% → 0, opacity 0 → 1) — 300ms ease-out (já existe)
 - **Saída**: `slide-out` (translateX 0 → 100%, opacity 1 → 0) — 200ms ease-in
 - **Quando** auto-dismiss ou close manual → animação de saída antes de remover do DOM
 
 ### RF-03: Progress Bar Visual
+
 - **Dado** toast com duração definida (default 4000ms)
 - **Quando** toast está visível
 - **Então** barra de progresso (topo do toast) anima width 100% → 0%
 - **E** pausa quando hover/focus no toast
 
 ### RF-04: Pause on Hover/Focus
+
 - **Dado** toast com auto-dismiss
 - **Quando** usuário faz hover OU foca (Tab) no toast
 - **Então** countdown pausa
@@ -37,39 +42,45 @@ Sistema de toast notifications robusto, acessível e configurável para substitu
 - **Então** countdown retoma do ponto pausado
 
 ### RF-05: Close Manual
+
 - Botão "X" no canto direito
 - Click → inicia animação de saída → remove do DOM
 - Tecla `Escape` com foco no toast → fecha
 
 ### RF-06: Action Buttons (Opcional)
+
 - **Dado** toast com `action: { label: "Desfazer", onClick: fn }`
 - **Quando** renderizado
 - **Então** mostra botão secundário ao lado do close
 - Click na action → executa callback → fecha toast
 
 ### RF-07: Rich Content Support
+
 - **Dado** `richContent: <ReactNode>` no options
 - **Quando** renderizado
 - **Então** renderiza o node no lugar da message string
 - **E** message string vira fallback para screen readers
 
 ### RF-08: Persist Option
+
 - **Dado** `persist: true` no options
 - **Quando** toast criado
 - **Então** não auto-dismiss (precisa close manual ou action)
 - **E** progress bar não aparece
 
 ### RF-09: Posições Configuráveis
-| Posição | CSS |
-|---------|-----|
-| `top-right` | `top-4 right-4` (default) |
-| `top-left` | `top-4 left-4` |
-| `bottom-right` | `bottom-4 right-4` |
-| `bottom-left` | `bottom-4 left-4` |
-| `top-center` | `top-4 left-1/2 -translate-x-1/2` |
+
+| Posição         | CSS                                  |
+| --------------- | ------------------------------------ |
+| `top-right`     | `top-4 right-4` (default)            |
+| `top-left`      | `top-4 left-4`                       |
+| `bottom-right`  | `bottom-4 right-4`                   |
+| `bottom-left`   | `bottom-4 left-4`                    |
+| `top-center`    | `top-4 left-1/2 -translate-x-1/2`    |
 | `bottom-center` | `bottom-4 left-1/2 -translate-x-1/2` |
 
 ### RF-10: Acessibilidade Completa
+
 - `role="status"` para info/success, `role="alert"` para error
 - `aria-live="polite"` (info/success), `aria-live="assertive"` (error)
 - `aria-atomic="true"` — screen reader lê toast completo
@@ -80,7 +91,7 @@ Sistema de toast notifications robusto, acessível e configurável para substitu
 
 ## API Proposta
 
-```typescript
+``` typescript
 // ToastContext.tsx — Types estendidos
 export type ToastType = 'success' | 'error' | 'info' | 'warning'
 
@@ -124,7 +135,8 @@ export interface ToastContextValue {
 ## UI/UX
 
 ### Toast Individual
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Toast["Toast Individual"]
         Progress["██████████████████████████████████████████<br/>Progress bar (top)"]
@@ -142,7 +154,8 @@ flowchart TB
 - Shadow: `shadow-lg`
 
 ### Container Positions
-```mermaid
+
+``` mermaid
 flowchart LR
     subgraph Top["Top"]
         TL["top-left<br/>┌─────┐<br/>│ ▼ 1 │<br/>│ ▼ 2 │<br/>└─────┘"]
@@ -175,6 +188,7 @@ flowchart LR
 ---
 
 ## Fora de Escopo
+
 - Toast "promise" (auto-show loading → success/error)
 - Histórico de toasts (notification center)
 - Sons/notificações sonoras

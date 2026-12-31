@@ -21,10 +21,10 @@ Currently, `FileWorldRepository::parse_level_dat_version` (lines 195-200) return
 
 ### 2.1 level.dat Header (8 bytes)
 
-| Offset | Size | Type | Description |
-|--------|------|------|-------------|
-| 0-3 | 4 bytes | `i32` LE | File version/type |
-| 4-7 | 4 bytes | `i32` LE | NBT payload size in bytes |
+| Offset | Size    | Type     | Description               |
+| ------ | ------- | -------- | ------------------------- |
+| 0-3    | 4 bytes | `i32` LE | File version/type         |
+| 4-7    | 4 bytes | `i32` LE | NBT payload size in bytes |
 
 ### 2.2 NBT Payload (after header)
 
@@ -32,23 +32,24 @@ Little-Endian NBT format (different from Java Edition which is Big-Endian).
 
 **Tag Types (IDs 0-12):**
 
-| ID | Name | Description |
-|----|------|-------------|
-| 0 | TAG_End | End of Compound/List |
-| 1 | TAG_Byte | `i8` signed |
-| 2 | TAG_Short | `i16` LE |
-| 3 | TAG_Int | `i32` LE |
-| 4 | TAG_Long | `i64` LE |
-| 5 | TAG_Float | `f32` LE |
-| 6 | TAG_Double | `f64` LE |
-| 7 | TAG_Byte_Array | `[i32 length][bytes...]` |
-| 8 | TAG_String | `[u16 length][UTF-8 bytes...]` |
-| 9 | TAG_List | `[u8 subtype][i32 length][elements...]` |
-| 10 | TAG_Compound | Repeated: `[u8 tag_id][string name][payload]` until TAG_End |
-| 11 | TAG_Int_Array | `[i32 length][i32 values...]` |
-| 12 | TAG_Long_Array | `[i32 length][i64 values...]` |
+| ID  | Name           | Description                                                 |
+| --- | -------------- | ----------------------------------------------------------- |
+| 0   | TAG_End        | End of Compound/List                                        |
+| 1   | TAG_Byte       | `i8` signed                                                 |
+| 2   | TAG_Short      | `i16` LE                                                    |
+| 3   | TAG_Int        | `i32` LE                                                    |
+| 4   | TAG_Long       | `i64` LE                                                    |
+| 5   | TAG_Float      | `f32` LE                                                    |
+| 6   | TAG_Double     | `f64` LE                                                    |
+| 7   | TAG_Byte_Array | `[i32 length][bytes...]`                                    |
+| 8   | TAG_String     | `[u16 length][UTF-8 bytes...]`                              |
+| 9   | TAG_List       | `[u8 subtype][i32 length][elements...]`                     |
+| 10  | TAG_Compound   | Repeated: `[u8 tag_id][string name][payload]` until TAG_End |
+| 11  | TAG_Int_Array  | `[i32 length][i32 values...]`                               |
+| 12  | TAG_Long_Array | `[i32 length][i64 values...]`                               |
 
 **Rules:**
+
 - All numbers: **Little-Endian**
 - Strings: `u16` length + UTF-8
 - TAG_List: all elements same type (subtype)
@@ -60,7 +61,7 @@ Little-Endian NBT format (different from Java Edition which is Big-Endian).
 
 Typical root compound structure:
 
-```mermaid
+``` mermaid
 flowchart TD
     root["TAG_Compound('')<br/>root without name or 'Data'"]:::compound
 
@@ -91,7 +92,7 @@ flowchart TD
 
 ### 4.1 New Module: `blockoria-infrastructure/src/nbt/`
 
-```
+``` text
 src/nbt/
 ├── mod.rs              # Public exports
 ├── error.rs            # NbtError (thiserror)
@@ -106,7 +107,8 @@ src/nbt/
 ### 4.2 Existing Integration
 
 **`FileWorldRepository::parse_level_dat_version`** (lines 195-200):
-```rust
+
+``` rust
 // BEFORE (stub):
 fn parse_level_dat_version(path: &Path) -> Option<WorldVersion> { None }
 
@@ -120,7 +122,8 @@ fn parse_level_dat_version(path: &Path) -> Option<WorldVersion> {
 ```
 
 **`blockoria-infrastructure/src/lib.rs`:**
-```rust
+
+``` rust
 pub mod nbt;
 pub use nbt::{NbtValue, NbtError, LevelDatParser, extract_world_version};
 ```
@@ -131,7 +134,7 @@ pub use nbt::{NbtValue, NbtError, LevelDatParser, extract_world_version};
 
 ### 5.1 NbtTagType
 
-```rust
+``` rust
 #[repr(u8)]
 pub enum NbtTagType {
     End = 0, Byte = 1, Short = 2, Int = 3, Long = 4,
@@ -143,7 +146,7 @@ impl TryFrom<u8> for NbtTagType { ... }
 
 ### 5.2 NbtValue
 
-```rust
+``` rust
 pub enum NbtValue {
     Byte(i8),
     Short(i16),
@@ -173,7 +176,7 @@ pub struct NbtList {
 
 ## 6. Binary Reading (LeReader)
 
-```rust
+``` rust
 pub struct LeReader<R: Read> {
     reader: BufReader<R>,
     offset: u64,
@@ -200,7 +203,7 @@ impl<R: Read> LeReader<R> {
 
 ## 7. Security Limits (Hardcoded Constants)
 
-```rust
+``` rust
 const MAX_STRING_LENGTH: usize = 1_000_000;        // 1 MB
 const MAX_ARRAY_LENGTH: usize = 10_000_000;        // 10M elements (~40MB)
 const MAX_LIST_LENGTH: usize = 1_000_000;          // 1M elements
@@ -210,6 +213,7 @@ const MAX_LEVEL_DAT_SIZE: usize = 10_000_000;      // 10 MB whole file
 ```
 
 **Applied in:**
+
 - `read_string`: validates length ≤ MAX_STRING_LENGTH
 - Arrays/Lists: validates length ≤ MAX_ARRAY_LENGTH/MAX_LIST_LENGTH
 - Compound: counts entries, validates ≤ MAX_COMPOUND_ENTRIES
@@ -220,7 +224,7 @@ const MAX_LEVEL_DAT_SIZE: usize = 10_000_000;      // 10 MB whole file
 
 ## 8. Error Handling (NbtError)
 
-```rust
+``` rust
 #[derive(Debug, thiserror::Error)]
 pub enum NbtError {
     #[error("Unexpected EOF at offset {offset}")]
@@ -250,6 +254,7 @@ pub enum NbtError {
 ```
 
 **Principles:**
+
 - Zero `unwrap()`/`expect()` in parser logic
 - All errors carry `offset` for debug
 - `NegativeLength` prevents `vec![0; len as usize]` with negative len
@@ -259,7 +264,7 @@ pub enum NbtError {
 
 ## 9. WorldVersion Extraction
 
-```rust
+``` rust
 // In level_dat.rs
 pub fn extract_world_version(nbt: &NbtValue) -> Option<WorldVersion> {
     // Navigates: root -> "Data" (or root directly) -> "lastOpenedWithVersion"
@@ -274,7 +279,7 @@ pub fn extract_world_version(nbt: &NbtValue) -> Option<WorldVersion> {
 
 Two modalities in `json.rs`:
 
-```rust
+``` rust
 // 1. Simple (for display)
 pub fn to_json_simple(value: &NbtValue) -> serde_json::Value { ... }
 // {"LevelName": "Mundo", "lastOpenedWithVersion": [1,21,0,0,0]}
@@ -292,13 +297,13 @@ pub fn to_json_typed(value: &NbtValue) -> serde_json::Value { ... }
 
 ### 11.1 Unit (inline `#[cfg(test)]`)
 
-| Module | Key Tests |
-|--------|-----------|
-| `tag_type` | `try_from_valid`, `try_from_invalid` |
-| `value` | `construct_all`, `pattern_match`, `eq` |
-| `reader` | `read_i32_le`, `read_string`, `eof`, `limits` |
-| `parser` | Each tag type, nested, empty list preserves type, max depth |
-| `level_dat` | `parse_header`, `extract_version`, `invalid_size` |
+| Module      | Key Tests                                                   |
+| ----------- | ----------------------------------------------------------- |
+| `tag_type`  | `try_from_valid`, `try_from_invalid`                        |
+| `value`     | `construct_all`, `pattern_match`, `eq`                      |
+| `reader`    | `read_i32_le`, `read_string`, `eof`, `limits`               |
+| `parser`    | Each tag type, nested, empty list preserves type, max depth |
+| `level_dat` | `parse_header`, `extract_version`, `invalid_size`           |
 
 ### 11.2 Integration (`tests/nbt_integration_tests.rs`)
 
@@ -308,7 +313,7 @@ pub fn to_json_typed(value: &NbtValue) -> serde_json::Value { ... }
 
 ### 11.3 Contract (in `test_contract.rs`)
 
-```rust
+``` rust
 fn test_level_dat_version_parsing<R: WorldRepository>(repo: &R, ctx: &ContractTestContext)
 ```
 
@@ -338,10 +343,10 @@ fn test_level_dat_version_parsing<R: WorldRepository>(repo: &R, ctx: &ContractTe
 
 ## 14. Architectural Decisions (ADR)
 
-| Decision | Choice | Justification |
-|----------|--------|---------------|
-| `BTreeMap` vs `HashMap` | `BTreeMap` | Deterministic order |
-| Empty list type info | `NbtList` wrapper | Spec compliance |
-| Extra dependencies | **Zero** (std only) | Minimalism |
-| Serde | Feature gate `"serde"` | Consistency with domain |
-| JSON | Two modes | Flexibility |
+| Decision                | Choice                 | Justification           |
+| ----------------------- | ---------------------- | ----------------------- |
+| `BTreeMap` vs `HashMap` | `BTreeMap`             | Deterministic order     |
+| Empty list type info    | `NbtList` wrapper      | Spec compliance         |
+| Extra dependencies      | **Zero** (std only)    | Minimalism              |
+| Serde                   | Feature gate `"serde"` | Consistency with domain |
+| JSON                    | Two modes              | Flexibility             |

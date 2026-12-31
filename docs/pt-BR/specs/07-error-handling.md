@@ -29,12 +29,12 @@ mapeamento — nenhum boundary consegue decidir nada (tentar de novo? avisar? qu
 - **Quando** ela falha
 - **Então** o erro é `ApplicationError` (thiserror), com exatamente estas categorias:
 
-| Variante | Quando | Origem típica |
-|----------|--------|---------------|
-| `NotFound { what: What }` | agregado procurado não existe (`What::World`, `What::Backup`) | use cases, repos |
-| `Validation(#[from] DomainError)` | entrada viola regra de domínio | value objects |
-| `Storage(#[from] io::Error)` | falha de I/O real (permissão, disco, path) | repos, `copy_dir_all`, `fs::create_dir_all` |
-| `Config(String)` | ler/gravar/serializar `config.toml` | `Config::load`/`save` |
+| Variante                          | Quando                                                        | Origem típica                               |
+| --------------------------------- | ------------------------------------------------------------- | ------------------------------------------- |
+| `NotFound { what: What }`         | agregado procurado não existe (`What::World`, `What::Backup`) | use cases, repos                            |
+| `Validation(#[from] DomainError)` | entrada viola regra de domínio                                | value objects                               |
+| `Storage(#[from] io::Error)`      | falha de I/O real (permissão, disco, path)                    | repos, `copy_dir_all`, `fs::create_dir_all` |
+| `Config(String)`                  | ler/gravar/serializar `config.toml`                           | `Config::load`/`save`                       |
 
 - **E** os ports (`WorldRepository`, `BackupRepository`) passam a retornar `ApplicationError`
 - **E** `Display` é legível por código (inglês, técnico, para log/debug)
@@ -70,13 +70,13 @@ mapeamento — nenhum boundary consegue decidir nada (tentar de novo? avisar? qu
   nunca é descartada**
 - **E** um mapa PT-BR por `code` produz a mensagem humana exibida ao usuário:
 
-| code | Mensagem humana (default) |
-|------|---------------------------|
-| `not_found` | "Mundo ou backup não encontrado" |
-| `validation` | "Dados inválidos" |
-| `storage` | "Erro ao acessar arquivos (permissões ou disco)" |
-| `config` | "Erro nas configurações" |
-| `unknown` | "Erro desconhecido" (+ mensagem bruta como detalhe) |
+| code         | Mensagem humana (default)                           |
+| ------------ | --------------------------------------------------- |
+| `not_found`  | "Mundo ou backup não encontrado"                    |
+| `validation` | "Dados inválidos"                                   |
+| `storage`    | "Erro ao acessar arquivos (permissões ou disco)"    |
+| `config`     | "Erro nas configurações"                            |
+| `unknown`    | "Erro desconhecido" (+ mensagem bruta como detalhe) |
 
 ### RF-05: Bugfix — WorldList nunca descarta a mensagem
 
@@ -114,13 +114,13 @@ mapeamento — nenhum boundary consegue decidir nada (tentar de novo? avisar? qu
 
 Falha de **dado** degrada; falha de **operação** é erro. Sempre:
 
-| Situação | Comportamento |
-|----------|---------------|
-| `level.dat` ilegível / NBT inválido | versão `[0,0,0,0,0]` (default), mundo listado |
-| `levelname.txt` ilegível/vazio | `LevelName` "Unknown World" |
-| `world_icon.jpeg` ausente/ilegível | mundo sem ícone |
-| Pasta de mundo com `folder_name` inválida | pasta pulada, listagem continua |
-| Diretório `Users/` inexistente | ERRO — operação de listagem falha (e startup avisa, RF-08) |
+| Situação                                  | Comportamento                                              |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| `level.dat` ilegível / NBT inválido       | versão `[0,0,0,0,0]` (default), mundo listado              |
+| `levelname.txt` ilegível/vazio            | `LevelName` "Unknown World"                                |
+| `world_icon.jpeg` ausente/ilegível        | mundo sem ícone                                            |
+| Pasta de mundo com `folder_name` inválida | pasta pulada, listagem continua                            |
+| Diretório `Users/` inexistente            | ERRO — operação de listagem falha (e startup avisa, RF-08) |
 
 - **E** esta tabela é a fonte canônica: nada além dela degrada silenciosamente
 - **E** `NbtError` não muda — já é o padrão de qualidade do repo; a degradação no
@@ -130,7 +130,7 @@ Falha de **dado** degrada; falha de **operação** é erro. Sempre:
 
 ## Contrato IPC (API proposta)
 
-```rust
+``` rust
 // src-tauri/src/lib.rs
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -146,7 +146,7 @@ pub enum CommandError {
 pub type CommandResult<T> = Result<T, CommandError>;
 ```
 
-```typescript
+``` typescript
 // app/src/utils/tauriError.ts
 export type ErrorCode = 'not_found' | 'validation' | 'storage' | 'config' | 'unknown'
 

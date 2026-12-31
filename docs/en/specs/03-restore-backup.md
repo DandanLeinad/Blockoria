@@ -12,11 +12,13 @@ Screen to restore a previously created backup. The user selects a backup from th
 ## Functional Requirements
 
 ### RF-01: Access restore backup screen
+
 - **Given** the user is on the worlds list (`WorldList`)
 - **When** they click on "View backups" (or similar) on a world
 - **Then** navigate to `ListBackups` screen filtered for that world
 
 ### RF-02: List backups for a world
+
 - **Given** the `ListBackups` screen opens for a specific world
 - **When** it loads
 - **Then** it must call `cmd_list_backups(world_folder_name, account_id)`
@@ -24,6 +26,7 @@ Screen to restore a previously created backup. The user selects a backup from th
 - **And** each backup shows: timestamp, path, world version
 
 ### RF-03: Restore selected backup
+
 - **Given** the backups list is visible
 - **When** the user clicks "Restore" on a backup
 - **Then** it must show confirmation modal ("This will replace the current world. Continue?")
@@ -33,6 +36,7 @@ Screen to restore a previously created backup. The user selects a backup from th
 - **And** on error: toast with message + "Try again" button
 
 ### RF-04: Validations before restoring
+
 - **Given** the backup no longer exists on disk
 - **When** trying to restore
 - **Then** error: "Backup not found"
@@ -46,11 +50,13 @@ Screen to restore a previously created backup. The user selects a backup from th
 - **Then** error: "No permission to restore to world directory"
 
 ### RF-05: Loading and feedback states
+
 - Loading spinner + "Restoring backup..." (disable buttons)
 - Success/error toast with `role="alert"`
 - Accessible confirmation modal (focus trap, Escape closes)
 
 ### RF-06: Accessibility
+
 - List keyboard navigable
 - "Restore" button with descriptive `aria-label`
 - Confirmation modal with `role="dialog"`, `aria-modal="true"`
@@ -58,11 +64,11 @@ Screen to restore a previously created backup. The user selects a backup from th
 
 ## IPC Contract (already implemented on the backend)
 
-```typescript
+``` typescript
 // List backups
 interface BackupSummaryDto {
   backup_path: string;
-  timestamp: string;        // ISO 8601
+  timestamp: string; // ISO 8601
   world_folder_name: string;
   world_version: [number, number, number, number, number];
 }
@@ -87,7 +93,8 @@ interface RestoreBackupResponseDto {
 ## UI/UX
 
 ### Layout - Backups List
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Page["Backups: World X"]
         Header["← Back    Backups: World X"]
@@ -107,7 +114,8 @@ flowchart TB
 ```
 
 ### Confirmation Modal
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Modal["Confirm Restore"]
         Warning["⚠️ Confirm Restore"]
@@ -123,6 +131,7 @@ flowchart TB
 ```
 
 ## Acceptance Criteria
+
 1. From worlds list, access backups of a world → list loads
 2. Backups ordered by date (most recent first)
 3. Click restore → confirmation modal → confirm → loading → success
@@ -132,6 +141,7 @@ flowchart TB
 7. `bun test` + `cargo test` pass
 
 ## Out of Scope
+
 - Preview backup before restoring
 - Partial restore (select files)
 - Automatic backup before restoring (snapshot)

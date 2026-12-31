@@ -16,23 +16,27 @@ Robust, accessible, and configurable toast notifications system to replace the c
 ## Functional Requirements
 
 ### RF-01: Toast Container with Stack
+
 - **Given** multiple toasts are created in sequence
 - **When** rendered
 - **Then** they must stack vertically with 8px gap
 - **And** maximum 5 toasts visible simultaneously (FIFO: removes the oldest)
 
 ### RF-02: Entrance and Exit Animations
+
 - **Entrance**: `slide-in` (translateX 100% → 0, opacity 0 → 1) — 300ms ease-out (already exists)
 - **Exit**: `slide-out` (translateX 0 → 100%, opacity 1 → 0) — 200ms ease-in
 - **When** auto-dismiss or manual close → exit animation before removing from DOM
 
 ### RF-03: Visual Progress Bar
+
 - **Given** toast with defined duration (default 4000ms)
 - **When** toast is visible
 - **Then** progress bar (top of toast) animates width 100% → 0%
 - **And** pauses on hover/focus of the toast
 
 ### RF-04: Pause on Hover/Focus
+
 - **Given** toast with auto-dismiss
 - **When** user hovers OR focuses (Tab) on the toast
 - **Then** countdown pauses
@@ -40,39 +44,45 @@ Robust, accessible, and configurable toast notifications system to replace the c
 - **Then** countdown resumes from the paused point
 
 ### RF-05: Manual Close
+
 - "X" button at top right corner
 - Click → starts exit animation → removes from DOM
 - `Escape` key with focus on toast → closes
 
 ### RF-06: Action Buttons (Optional)
+
 - **Given** toast with `action: { label: "Undo", onClick: fn }`
 - **When** rendered
 - **Then** shows secondary button next to close
 - Click on action → executes callback → closes toast
 
 ### RF-07: Rich Content Support
+
 - **Given** `richContent: <ReactNode>` in options
 - **When** rendered
 - **Then** renders the node instead of the message string
 - **And** message string becomes fallback for screen readers
 
 ### RF-08: Persist Option
+
 - **Given** `persist: true` in options
 - **When** toast is created
 - **Then** does not auto-dismiss (needs manual close or action)
 - **And** progress bar does not appear
 
 ### RF-09: Configurable Positions
-| Position | CSS |
-|----------|-----|
-| `top-right` | `top-4 right-4` (default) |
-| `top-left` | `top-4 left-4` |
-| `bottom-right` | `bottom-4 right-4` |
-| `bottom-left` | `bottom-4 left-4` |
-| `top-center` | `top-4 left-1/2 -translate-x-1/2` |
+
+| Position        | CSS                                  |
+| --------------- | ------------------------------------ |
+| `top-right`     | `top-4 right-4` (default)            |
+| `top-left`      | `top-4 left-4`                       |
+| `bottom-right`  | `bottom-4 right-4`                   |
+| `bottom-left`   | `bottom-4 left-4`                    |
+| `top-center`    | `top-4 left-1/2 -translate-x-1/2`    |
 | `bottom-center` | `bottom-4 left-1/2 -translate-x-1/2` |
 
 ### RF-10: Full Accessibility
+
 - `role="status"` for info/success, `role="alert"` for error
 - `aria-live="polite"` (info/success), `aria-live="assertive"` (error)
 - `aria-atomic="true"` — screen reader reads complete toast
@@ -83,42 +93,42 @@ Robust, accessible, and configurable toast notifications system to replace the c
 
 ## Proposed API
 
-```typescript
+``` typescript
 // ToastContext.tsx — Extended types
-export type ToastType = 'success' | 'error' | 'info' | 'warning'
+export type ToastType = "success" | "error" | "info" | "warning";
 
 export interface ToastAction {
-  label: string
-  onClick: () => void
-  variant?: 'primary' | 'secondary' | 'ghost'
+  label: string;
+  onClick: () => void;
+  variant?: "primary" | "secondary" | "ghost";
 }
 
 export interface ToastOptions {
-  type?: ToastType
-  duration?: number          // default: 4000ms, 0 = persist
-  action?: ToastAction
-  richContent?: ReactNode
-  persist?: boolean          // alias for duration: 0
-  position?: ToastPosition   // default: 'top-right'
-  onClose?: () => void
+  type?: ToastType;
+  duration?: number; // default: 4000ms, 0 = persist
+  action?: ToastAction;
+  richContent?: ReactNode;
+  persist?: boolean; // alias for duration: 0
+  position?: ToastPosition; // default: 'top-right'
+  onClose?: () => void;
 }
 
 export interface Toast {
-  id: number
-  message: string
-  type: ToastType
-  options: ToastOptions
-  createdAt: number
+  id: number;
+  message: string;
+  type: ToastType;
+  options: ToastOptions;
+  createdAt: number;
 }
 
 export interface ToastContextValue {
-  toast: (message: string, options?: ToastOptions) => number  // returns id
-  success: (message: string, options?: Omit<ToastOptions, 'type'>) => number
-  error: (message: string, options?: Omit<ToastOptions, 'type'>) => number
-  info: (message: string, options?: Omit<ToastOptions, 'type'>) => number
-  warning: (message: string, options?: Omit<ToastOptions, 'type'>) => number
-  dismiss: (id: number) => void
-  dismissAll: () => void
+  toast: (message: string, options?: ToastOptions) => number; // returns id
+  success: (message: string, options?: Omit<ToastOptions, "type">) => number;
+  error: (message: string, options?: Omit<ToastOptions, "type">) => number;
+  info: (message: string, options?: Omit<ToastOptions, "type">) => number;
+  warning: (message: string, options?: Omit<ToastOptions, "type">) => number;
+  dismiss: (id: number) => void;
+  dismissAll: () => void;
 }
 ```
 
@@ -127,7 +137,8 @@ export interface ToastContextValue {
 ## UI/UX
 
 ### Individual Toast
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Toast["Individual Toast"]
         Progress["██████████████████████████████████████████<br/>Progress bar (top)"]
@@ -145,7 +156,8 @@ flowchart TB
 - Shadow: `shadow-lg`
 
 ### Container Positions
-```mermaid
+
+``` mermaid
 flowchart LR
     subgraph Top["Top"]
         TL["top-left<br/>┌─────┐<br/>│ ▼ 1 │<br/>│ ▼ 2 │<br/>└─────┘"]

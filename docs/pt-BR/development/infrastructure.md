@@ -12,7 +12,7 @@ icon: lucide/hard-drive
 
 Lê mundos do Minecraft Bedrock em `%APPDATA%\Minecraft Bedrock\Users\`:
 
-```
+``` text
 Users/
   <account_id>/
     games/com.mojang/minecraftWorlds/
@@ -26,12 +26,13 @@ Users/
         ...
 ```
 
-| Método | Descrição |
-|--------|-----------|
-| `list_all()` | Varre `Users/*/games/com.mojang/minecraftWorlds/` e retorna todos os mundos válidos |
-| `find_by_folder_name(folder_name)` | Busca em **todas** as contas + Shared; retorna primeira ocorrência |
+| Método                             | Descrição                                                                           |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| `list_all()`                       | Varre `Users/*/games/com.mojang/minecraftWorlds/` e retorna todos os mundos válidos |
+| `find_by_folder_name(folder_name)` | Busca em **todas** as contas + Shared; retorna primeira ocorrência                  |
 
 !!! warning "Assinatura de `find_by_folder_name`"
+
     A trait `WorldRepository::find_by_folder_name` **não recebe `location`** como parâmetro.
     A implementação varre todas as contas + Shared e retorna o primeiro match.
     Se houver mundos com mesmo `folder_name` em contas diferentes, o comportamento é indefinido.
@@ -52,24 +53,24 @@ backups/
         db/...
 ```
 
-| Método | Descrição |
-|--------|-----------|
-| `save(backup)` | No-op — a cópia é feita pelo use case; mantido por completude da interface |
+| Método                                 | Descrição                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `save(backup)`                         | No-op — a cópia é feita pelo use case; mantido por completude da interface                                   |
 | `list_by_world(folder_name, location)` | Lista backups filtrando por `folder_name` + `location` (Account/Shared), ordenados por timestamp decrescente |
-| `delete(path)` | Remove diretório do backup (idempotente — OK se não existir) |
+| `delete(path)`                         | Remove diretório do backup (idempotente — OK se não existir)                                                 |
 
 ## Configuração (`Config`)
 
 Arquivo: `%APPDATA%\Blockoria\config.toml`
 
-```toml
+``` toml
 theme = "light"  # "light" | "dark" | "system"
 ```
 
-| Método | Descrição |
-|--------|-----------|
-| `Config::load()` | Carrega ou cria config padrão |
-| `Config::save(&self)` | Persiste alterações |
+| Método                  | Descrição                             |
+| ----------------------- | ------------------------------------- |
+| `Config::load()`        | Carrega ou cria config padrão         |
+| `Config::save(&self)`   | Persiste alterações                   |
 | `default_backup_root()` | Retorna `%APPDATA%\Blockoria\backups` |
 
 ## Parser NBT (`src/nbt/`)
@@ -78,19 +79,19 @@ Parser **Little-Endian NBT** completo para `level.dat` do Minecraft Bedrock.
 
 ### Componentes
 
-| Módulo | Responsabilidade |
-|--------|------------------|
-| `error.rs` | `NbtError` com offsets + limites (MAX_SIZE=10MB, MAX_DEPTH=128, etc.) |
-| `tag_type.rs` | `NbtTagType` enum (0-12) com `TryFrom<u8>` |
-| `value.rs` | `NbtValue` AST + `NbtList` preserva `element_type` |
-| `reader.rs` | `LeReader<R: Read>` — LE binary reading via `from_le_bytes` (zero deps) |
-| `parser.rs` | Parser genérico recursivo com depth tracking |
+| Módulo         | Responsabilidade                                                         |
+| -------------- | ------------------------------------------------------------------------ |
+| `error.rs`     | `NbtError` com offsets + limites (MAX_SIZE=10MB, MAX_DEPTH=128, etc.)    |
+| `tag_type.rs`  | `NbtTagType` enum (0-12) com `TryFrom<u8>`                               |
+| `value.rs`     | `NbtValue` AST + `NbtList` preserva `element_type`                       |
+| `reader.rs`    | `LeReader<R: Read>` — LE binary reading via `from_le_bytes` (zero deps)  |
+| `parser.rs`    | Parser genérico recursivo com depth tracking                             |
 | `level_dat.rs` | `LevelDatHeader` (8 bytes LE), `LevelDatParser`, `extract_world_version` |
-| `json.rs` | `to_json_simple()` + `to_json_typed()` (feature `serde`) |
+| `json.rs`      | `to_json_simple()` + `to_json_typed()` (feature `serde`)                 |
 
 ### Limites de Segurança
 
-```rust
+``` rust
 const MAX_LEVEL_DAT_SIZE: usize = 10_000_000;      // 10 MB
 const MAX_NESTING_DEPTH: usize = 128;
 const MAX_COMPOUND_ENTRIES: usize = 100_000;

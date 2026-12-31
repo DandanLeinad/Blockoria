@@ -12,6 +12,7 @@ Blockoria's main screen. Lists all Minecraft Bedrock Edition worlds detected in 
 ## Functional Requirements
 
 ### RF-01: Load world list on app open
+
 - **Given** the app starts
 - **When** the `WorldList` component mounts
 - **Then** it must call `cmd_list_worlds` via IPC
@@ -19,7 +20,9 @@ Blockoria's main screen. Lists all Minecraft Bedrock Edition worlds detected in 
 - **And** render the list with returned data
 
 ### RF-02: Display data for each world
+
 For each world, show:
+
 - `folder_name` (folder name)
 - `level_name` (level name in the game)
 - `version` (array [major, minor, patch, build, revision])
@@ -28,16 +31,19 @@ For each world, show:
 - `icon_path` (world image, if it exists)
 
 ### RF-03: Error states
+
 - **Given** `cmd_list_worlds` fails (I/O, permission, invalid path)
 - **When** error is returned
 - **Then** show friendly message + "Try again" button
 - **And** log error to console
 
 ### RF-04: Empty list
+
 - **Given** no worlds found
 - **Then** show empty state: "No worlds found" + help (where to look)
 
 ### RF-05: Accessibility
+
 - Keyboard navigable list (Tab/Enter)
 - `role="list"` + `role="listitem"`
 - `aria-label` on container
@@ -45,7 +51,7 @@ For each world, show:
 
 ## IPC Contract (already implemented on the backend)
 
-```typescript
+``` typescript
 // Tauri command
 interface WorldSummaryDto {
   folder_name: string;
@@ -62,7 +68,8 @@ interface WorldSummaryDto {
 ## UI/UX
 
 ### Layout
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph App["Blockoria"]
         Loading["[🔄] Loading...<br/>(loading)"]
@@ -85,6 +92,7 @@ flowchart TB
 ```
 
 ### Suggested Components
+
 - `WorldList` — container, fetch, states
 - `WorldCard` — renders one world
 - `WorldIcon` — image with fallback
@@ -92,6 +100,7 @@ flowchart TB
 - `ErrorState` — error + retry
 
 ## Acceptance Criteria
+
 1. App opens → shows loading → lists real worlds from `%APPDATA%\Minecraft Bedrock\`
 2. Shared and per-account worlds appear correctly
 3. Icon loads if `icon_path` exists
@@ -101,6 +110,7 @@ flowchart TB
 7. `bun test` + `cargo test` pass
 
 ## Out of Scope (next specs)
+
 - Create backup (spec 02)
 - Restore backup (spec 03)
 - Delete backup (spec 04)

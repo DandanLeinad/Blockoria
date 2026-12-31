@@ -12,11 +12,13 @@ Screen to create a backup of a selected world. The user chooses a world from the
 ## Functional Requirements
 
 ### RF-01: Access create backup screen
+
 - **Given** the user is on the worlds list (`WorldList`)
 - **When** they click on a world (or the "Create backup" button on the card)
 - **Then** navigate to the `CreateBackup` screen with the world pre-selected
 
 ### RF-02: Confirm backup creation
+
 - **Given** the `CreateBackup` screen opens with a world selected
 - **When** the user clicks "Create backup"
 - **Then** it must call `cmd_create_backup(world_folder_name, account_id)`
@@ -25,6 +27,7 @@ Screen to create a backup of a selected world. The user chooses a world from the
 - **And** on error: show friendly message + "Try again" button
 
 ### RF-03: Validations before creating
+
 - **Given** the world no longer exists on disk
 - **When** trying to create a backup
 - **Then** error: "World not found" (must not crash)
@@ -38,16 +41,19 @@ Screen to create a backup of a selected world. The user chooses a world from the
 - **Then** error: "Insufficient disk space"
 
 ### RF-04: Visual feedback during operation
+
 - Loading spinner + "Creating backup..." (disable button)
 - Optional progress if backup is large (future)
 - Success toast with timestamp and location
 
 ### RF-05: Post-success navigation
+
 - **Given** backup created successfully
 - **When** user clicks "View backups" (or similar)
 - **Then** navigate to `ListBackups` screen filtered for that world
 
 ### RF-06: Accessibility
+
 - "Create backup" button with descriptive `aria-label`
 - Loading with `aria-live="polite"`
 - Toast with `role="alert"`
@@ -55,7 +61,7 @@ Screen to create a backup of a selected world. The user chooses a world from the
 
 ## IPC Contract (already implemented on the backend)
 
-```typescript
+``` typescript
 // Tauri command
 interface CreateBackupResponseDto {
   backup_path: string;
@@ -70,7 +76,8 @@ interface CreateBackupResponseDto {
 ## UI/UX
 
 ### Layout (Modal or Page)
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Page["Create Backup"]
         Header["← Back          Create Backup"]
@@ -97,12 +104,14 @@ flowchart TB
 > **Note**: The base path (`%APPDATA%\Blockoria\backups`) now comes from the backend via `cmd_get_backup_root`, respecting the user's `config.toml`. The timestamp is generated on the frontend (preview) and on the backend (real).
 
 ### States
+
 1. **Initial** — shows world info + backup destination
 2. **Loading** — spinner, button disabled
 3. **Success** — green toast + "View backups" button + "Create another"
 4. **Error** — red toast + message + "Try again"
 
 ## Acceptance Criteria
+
 1. From worlds list, click world → opens CreateBackup pre-filled
 2. Create backup → loading → success with informative toast
 3. I/O error → toast with clear message + retry works
@@ -111,6 +120,7 @@ flowchart TB
 6. `bun test` + `cargo test` pass
 
 ## Out of Scope
+
 - Automatic backup scheduling
 - Compression/encryption of backup
 - Incremental/differential backup

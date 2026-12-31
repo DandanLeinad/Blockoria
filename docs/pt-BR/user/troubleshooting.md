@@ -8,12 +8,12 @@ icon: lucide/alert-triangle
 
 ## "Erro ao carregar mundos"
 
-| Causa | Solução |
-|-------|---------|
-| Minecraft Bedrock não instalado | Instale pela Microsoft Store |
-| Nenhum mundo criado | Crie um mundo no jogo e tente novamente |
-| Caminho do AppData alterado | Rare; reinstale o Minecraft |
-| Permissão negada | Execute como administrador (último caso) |
+| Causa                           | Solução                                  |
+| ------------------------------- | ---------------------------------------- |
+| Minecraft Bedrock não instalado | Instale pela Microsoft Store             |
+| Nenhum mundo criado             | Crie um mundo no jogo e tente novamente  |
+| Caminho do AppData alterado     | Rare; reinstale o Minecraft              |
+| Permissão negada                | Execute como administrador (último caso) |
 
 **Ação:** Clique em **Tentar novamente** (botão na tela de erro) após corrigir.
 
@@ -62,6 +62,7 @@ Lembre-se: **a restauração sobrescreve arquivos**, não substitui a pasta inte
 - Arquivos **excluídos** após o backup **não voltam** (o backup não apaga nada)
 
 !!! warning "Faça backup manual antes de restaurar"
+
     Copie a pasta do mundo (`%APPDATA%\Minecraft Bedrock\Users\<id>\games\com.mojang\minecraftWorlds\<pasta>`) para outro local antes de restaurar.
 
 ---
@@ -70,10 +71,10 @@ Lembre-se: **a restauração sobrescreve arquivos**, não substitui a pasta inte
 
 1. Reinicie o PC
 2. Reinstale o Blockoria (desinstale pelo Windows e instale o `.msi` mais recente)
-2. Se persistir, abra uma [issue no GitHub](https://github.com/DandanLeinad/blockoria/issues/new?template=bug_report.md) com:
-   - Versão do Windows (`Win+R` → `winver`)
-   - Versão do Blockoria (rodapé da tela Settings)
-   - Print do erro (se houver)
+3. Se persistir, abra uma [issue no GitHub](https://github.com/DandanLeinad/blockoria/issues/new?template=bug_report.md) com:
+4. Versão do Windows (`Win+R` → `winver`)
+5. Versão do Blockoria (rodapé da tela Settings)
+6. Print do erro (se houver)
 
 ---
 
@@ -105,10 +106,10 @@ O parser NBT não conseguiu ler o `level.dat` (corrompido ou formato inesperado)
 
 1. Copie a mensagem de erro completa (clique em "Tentar novamente" para ver detalhes)
 2. Abra uma [issue no GitHub](https://github.com/DandanLeinad/blockoria/issues/new?template=bug_report.md) com:
-   - Mensagem de erro
-   - O que estava fazendo quando ocorreu
-   - Versão do Windows e do Blockoria
-   - Se possível, anexe o `level.dat` do mundo (sem dados pessoais)
+3. Mensagem de erro
+4. O que estava fazendo quando ocorreu
+5. Versão do Windows e do Blockoria
+6. Se possível, anexe o `level.dat` do mundo (sem dados pessoais)
 
 ---
 

@@ -12,6 +12,7 @@ Operation to delete a specific backup. Unlike the other screens, this is a simpl
 ## Functional Requirements
 
 ### RF-01: Delete backup from list
+
 - **Given** the backups list (`ListBackups`) is visible
 - **When** the user clicks the delete icon/button (🗑️) on a backup
 - **Then** it must show confirmation modal ("Are you sure? This action cannot be undone.")
@@ -21,6 +22,7 @@ Operation to delete a specific backup. Unlike the other screens, this is a simpl
 - **And** on error: toast with message + item remains on the list
 
 ### RF-02: Validations
+
 - **Given** the backup no longer exists on disk
 - **When** trying to delete
 - **Then** error: "Backup not found" (idempotent — OK if it already doesn't exist)
@@ -30,19 +32,21 @@ Operation to delete a specific backup. Unlike the other screens, this is a simpl
 - **Then** error: "No permission to delete this backup"
 
 ### RF-03: Visual feedback
+
 - Delete button with 🗑️ icon + `aria-label="Delete backup of {timestamp}"`
 - Loading on button during deletion (disable)
 - Success/error toast
 - List updates automatically (remove item)
 
 ### RF-04: Accessibility
+
 - Delete button keyboard navigable
 - Confirmation modal with focus trap
 - Toast with `role="alert"`
 
 ## IPC Contract (already implemented on the backend)
 
-```typescript
+``` typescript
 // Delete backup
 interface DeleteBackupResponseDto {
   success: boolean;
@@ -56,7 +60,8 @@ interface DeleteBackupResponseDto {
 ## UI/UX
 
 ### On backups list (button per item)
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Item["Backup Item"]
         Info["2026-09-11 14:30:00<br/>Version: 1.21.120.0"]
@@ -68,7 +73,8 @@ flowchart TB
 ```
 
 ### Confirmation Modal
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Modal["Confirm Deletion"]
         Warning["🗑️ Confirm Deletion"]
@@ -84,6 +90,7 @@ flowchart TB
 ```
 
 ## Acceptance Criteria
+
 1. On backups list, delete button per item
 2. Click delete → confirmation modal → confirm → loading → item removed + toast
 3. Cancel modal → nothing happens
@@ -92,6 +99,7 @@ flowchart TB
 6. `bun test` + `cargo test` pass
 
 ## Out of Scope
+
 - Delete multiple backups at once (batch)
 - Trash/recover deleted backup
 - Automatic retention policy

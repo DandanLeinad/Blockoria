@@ -6,16 +6,19 @@ status: Implementada
 # Spec: Restaurar Backup (Tela 3 de 3)
 
 ## Visão Geral
+
 Tela para restaurar um backup previamente criado. O usuário seleciona um backup da lista, confirma a restauração, e o app substitui os arquivos do mundo original pelo backup.
 
 ## Requisitos Funcionais
 
 ### RF-01: Acessar tela de restaurar backup
+
 - **Dado** que o usuário está na lista de mundos (`WorldList`)
 - **Quando** clica em "Ver backups" (ou similar) em um mundo
 - **Então** navega para tela `ListBackups` filtrada por esse mundo
 
 ### RF-02: Listar backups de um mundo
+
 - **Dado** que a tela `ListBackups` abre para um mundo específico
 - **Quando** carrega
 - **Então** deve chamar `cmd_list_backups(world_folder_name, account_id)`
@@ -23,6 +26,7 @@ Tela para restaurar um backup previamente criado. O usuário seleciona um backup
 - **E** cada backup mostra: timestamp, caminho, versão do mundo
 
 ### RF-03: Restaurar backup selecionado
+
 - **Dado** que a lista de backups está visível
 - **Quando** o usuário clica em "Restaurar" em um backup
 - **Então** deve exibir confirmação modal ("Isso substituirá o mundo atual. Continuar?")
@@ -32,6 +36,7 @@ Tela para restaurar um backup previamente criado. O usuário seleciona um backup
 - **E** ao erro: toast com mensagem + botão "Tentar novamente"
 
 ### RF-04: Validações antes de restaurar
+
 - **Dado** que o backup não existe mais no disco
 - **Quando** tenta restaurar
 - **Então** erro: "Backup não encontrado"
@@ -45,11 +50,13 @@ Tela para restaurar um backup previamente criado. O usuário seleciona um backup
 - **Então** erro: "Sem permissão para restaurar no diretório do mundo"
 
 ### RF-05: Estados de loading e feedback
+
 - Loading spinner + "Restaurando backup..." (disable botões)
 - Toast sucesso/erro com `role="alert"`
 - Confirmação modal acessível (focus trap, Escape fecha)
 
 ### RF-06: Acessibilidade
+
 - Lista navegável por teclado
 - Botão "Restaurar" com `aria-label` descritivo
 - Modal de confirmação com `role="dialog"`, `aria-modal="true"`
@@ -57,7 +64,7 @@ Tela para restaurar um backup previamente criado. O usuário seleciona um backup
 
 ## Contrato IPC (já implementado no backend)
 
-```typescript
+``` typescript
 // Listar backups
 interface BackupSummaryDto {
   backup_path: string;
@@ -86,7 +93,8 @@ interface RestoreBackupResponseDto {
 ## UI/UX
 
 ### Layout - Lista de Backups
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Page["Backups: Mundo X"]
         Header["← Voltar    Backups: Mundo X"]
@@ -106,7 +114,8 @@ flowchart TB
 ```
 
 ### Modal de Confirmação
-```mermaid
+
+``` mermaid
 flowchart TB
     subgraph Modal["Confirmar Restauração"]
         Warning["⚠️ Confirmar Restauração"]
@@ -122,6 +131,7 @@ flowchart TB
 ```
 
 ## Critérios de Aceite
+
 1. Da lista de mundos, acessar backups de um mundo → lista carregada
 2. Backups ordenados por data (mais recente primeiro)
 3. Clicar restaurar → modal confirmação → confirmar → loading → sucesso
@@ -131,6 +141,7 @@ flowchart TB
 7. `bun test` + `cargo test` passam
 
 ## Fora de Escopo
+
 - Preview do backup antes de restaurar
 - Restauração parcial (selecionar arquivos)
 - Backup automático antes de restaurar (snapshot)

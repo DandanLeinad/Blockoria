@@ -51,8 +51,8 @@ concretos selaram a rejeição:
    (`{ "<name>": bool }`) de todas as flags conhecidas. Sem `VITE_*`, sem store
    de flags no front.
 6. **Sem runtime toggle.** Flags não são settings: mudar flag em dev = env var
-   + restart. Não existe command de `set`.
-7. **Cargo features continuam sendo outra ferramenta** (compile-time,
+7. restart. Não existe command de `set`.
+8. **Cargo features continuam sendo outra ferramenta** (compile-time,
    variantes de build) — a separação do AGENTS.md se mantém.
 
 ## Consequences
@@ -73,13 +73,13 @@ concretos selaram a rejeição:
 
 ## Alternatives Considered
 
-| Alternativa | Por que rejeitada |
-|-------------|-------------------|
-| Estado das flags em `config.toml` (`%APPDATA%`) | Usuário final edita o arquivo; `cmd_save_config` poderia apagar flags; TOML inválido derruba o config inteiro; dev e app instalado dividem o mesmo arquivo |
-| Cargo features por flag (`cargo tauri dev --features orphan_restore`) | Matriz no CI, duas compilações para testar on/off, e conflita com a separação do AGENTS.md (Cargo features = compile-time, feature flags = runtime) |
-| Editar a constante `default_enabled()` na branch | Zero mecanismo, mas fácil de commitar ligado por engano — o pior erro num fluxo em que a flag existe para nunca ir ligada à `main` |
-| Env var lida também em release | Usuário final conseguiria ligar trabalho incompleto |
-| `strum`/EnumIter para derivar `Flag::ALL` | Dependência nova por duas linhas |
+| Alternativa                                                           | Por que rejeitada                                                                                                                                          |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Estado das flags em `config.toml` (`%APPDATA%`)                       | Usuário final edita o arquivo; `cmd_save_config` poderia apagar flags; TOML inválido derruba o config inteiro; dev e app instalado dividem o mesmo arquivo |
+| Cargo features por flag (`cargo tauri dev --features orphan_restore`) | Matriz no CI, duas compilações para testar on/off, e conflita com a separação do AGENTS.md (Cargo features = compile-time, feature flags = runtime)        |
+| Editar a constante `default_enabled()` na branch                      | Zero mecanismo, mas fácil de commitar ligado por engano — o pior erro num fluxo em que a flag existe para nunca ir ligada à `main`                         |
+| Env var lida também em release                                        | Usuário final conseguiria ligar trabalho incompleto                                                                                                        |
+| `strum`/EnumIter para derivar `Flag::ALL`                             | Dependência nova por duas linhas                                                                                                                           |
 
 ## Referências
 

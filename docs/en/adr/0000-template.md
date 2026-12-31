@@ -23,6 +23,6 @@ status: Template
 
 ## Alternatives Considered
 
-| Alternative | Why rejected |
-|-------------|--------------|
-| [Option] | [Concrete reason] |
+| Alternative | Why rejected      |
+| ----------- | ----------------- |
+| [Option]    | [Concrete reason] |

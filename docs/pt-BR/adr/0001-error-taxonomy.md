@@ -24,15 +24,15 @@ Especificação completa: `docs/specs/07-error-handling.md`.
 ## Decision
 
 1. **`blockoria-application` ganha `ApplicationError`** (thiserror) como tipo de erro dos ports e use cases, com exatamente 4 categorias:
-   - `NotFound { what: What::World | What::Backup }` — agregado procurado não existe
-   - `Validation(#[from] DomainError)` — regra de domínio violada
-   - `Storage(#[from] io::Error)` — falha de I/O real (permissão, disco, path)
-   - `Config(String)` — ler/gravar/serializar `config.toml`
-2. **`DomainError` volta a ser puramente validação**: o `From<io::Error>` é removido. I/O só entra no sistema por um lugar: `ApplicationError::Storage`.
-3. **O contrato IPC é estruturado**: `CommandError` serializa como objeto `{ "code", "message" }`, com `code ∈ not_found | validation | storage | config | unknown` mapeando 1:1 as categorias; `message` permanece técnica (inglês, para log).
-4. **PT-BR mora só no frontend**: `tauriError.ts` extrai `{code, message}` de qualquer rejeição (nunca descarta o payload) e `humanMessage` mapeia `code` → mensagem humana. Sem framework de i18n — um `Record`.
-5. **Falhas de startup não morrem caladas**: `main.rs` exibe message box nativo (`rfd`) com o erro (incluindo o caminho procurado) antes de encerrar com código ≠ 0.
-6. **Crash de render não vira tela branca**: `ErrorBoundary` global + `errorElement` no router com fallback compartilhado (`ErrorScreen`).
+2. `NotFound { what: What::World | What::Backup }` — agregado procurado não existe
+3. `Validation(#[from] DomainError)` — regra de domínio violada
+4. `Storage(#[from] io::Error)` — falha de I/O real (permissão, disco, path)
+5. `Config(String)` — ler/gravar/serializar `config.toml`
+6. **`DomainError` volta a ser puramente validação**: o `From<io::Error>` é removido. I/O só entra no sistema por um lugar: `ApplicationError::Storage`.
+7. **O contrato IPC é estruturado**: `CommandError` serializa como objeto `{ "code", "message" }`, com `code ∈ not_found | validation | storage | config | unknown` mapeando 1:1 as categorias; `message` permanece técnica (inglês, para log).
+8. **PT-BR mora só no frontend**: `tauriError.ts` extrai `{code, message}` de qualquer rejeição (nunca descarta o payload) e `humanMessage` mapeia `code` → mensagem humana. Sem framework de i18n — um `Record`.
+9. **Falhas de startup não morrem caladas**: `main.rs` exibe message box nativo (`rfd`) com o erro (incluindo o caminho procurado) antes de encerrar com código ≠ 0.
+10. **Crash de render não vira tela branca**: `ErrorBoundary` global + `errorElement` no router com fallback compartilhado (`ErrorScreen`).
 
 ## Consequences
 
@@ -42,11 +42,11 @@ Especificação completa: `docs/specs/07-error-handling.md`.
 
 ## Alternatives Considered
 
-| Alternativa | Por que rejeitada |
-|-------------|-------------------|
-| Manter `DomainError` universal, adicionando variants | Cresceria o enum com casos não-validação; a categoria continuaria ambígua no boundary |
-| `anyhow` no core | Perde a categorização programática que o frontend precisa; erros viram opacos |
-| Tipo de erro por use case | Explosão de tipos para 4 operações de app local; YAGNI |
+| Alternativa                                                                  | Por que rejeitada                                                                                                      |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Manter `DomainError` universal, adicionando variants                         | Cresceria o enum com casos não-validação; a categoria continuaria ambígua no boundary                                  |
+| `anyhow` no core                                                             | Perde a categorização programática que o frontend precisa; erros viram opacos                                          |
+| Tipo de erro por use case                                                    | Explosão de tipos para 4 operações de app local; YAGNI                                                                 |
 | Remapear no adapter (Tauri) com categorias, mantendo ports com `DomainError` | As categorias nasceriam sem informação: o I/O já teria sido esmagado em `InvalidBackupPath` antes de chegar ao adapter |
 
 ## Referências

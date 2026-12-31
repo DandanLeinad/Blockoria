@@ -8,7 +8,7 @@ icon: lucide/flask-conical
 
 ## Backend (Rust)
 
-```bash
+``` bash
 # All workspace tests
 cargo test --workspace
 
@@ -26,7 +26,7 @@ cargo test --workspace --doc
 
 ## Frontend (TypeScript)
 
-```bash
+``` bash
 cd app
 
 # Unit tests (Vitest + React Testing Library)
@@ -43,20 +43,20 @@ bun run lint
 
 The `ci.yml` workflow runs on `push` and `pull_request` to `main`:
 
-| Job | Command |
-|-----|---------|
-| `quality` | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --features rfd/gtk3 -- -D warnings`, `cargo doc --workspace --no-deps` |
-| `tests` | `cargo test --workspace --all-targets`, `cargo test --workspace --doc` |
-| `pre-commit` | `pip install zensical && zensical build --clean --strict` |
+| Job          | Command                                                                                                                                   |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `quality`    | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --features rfd/gtk3 -- -D warnings`, `cargo doc --workspace --no-deps` |
+| `tests`      | `cargo test --workspace --all-targets`, `cargo test --workspace --doc`                                                                    |
+| `pre-commit` | `pip install zensical && zensical build --clean --strict`                                                                                 |
 
 ### Pre-commit hooks (`.pre-commit-config.yaml`)
 
-| Hook | Command |
-|------|---------|
-| `rustfmt` | `cargo fmt --all --check` |
-| `clippy` | `cargo clippy --workspace --all-targets --features rfd/gtk3 -- -D warnings` |
-| `yamllint` | `yamllint .` |
-| `typescript` | `bun run --cwd app typecheck` |
+| Hook         | Command                                                                     |
+| ------------ | --------------------------------------------------------------------------- |
+| `rustfmt`    | `cargo fmt --all --check`                                                   |
+| `clippy`     | `cargo clippy --workspace --all-targets --features rfd/gtk3 -- -D warnings` |
+| `yamllint`   | `yamllint .`                                                                |
+| `typescript` | `bun run --cwd app typecheck`                                               |
 
 ---
 

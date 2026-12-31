@@ -23,12 +23,12 @@ Errors today cross the system with corrupted semantics: `DomainError` is the uni
 - **When** it fails
 - **Then** the error is `ApplicationError` (thiserror), with exactly these categories:
 
-| Variant | When | Typical origin |
-|---------|------|----------------|
-| `NotFound { what: What }` | searched aggregate does not exist (`What::World`, `What::Backup`) | use cases, repos |
-| `Validation(#[from] DomainError)` | input violates domain rule | value objects |
-| `Storage(#[from] io::Error)` | real I/O failure (permission, disk, path) | repos, `copy_dir_all`, `fs::create_dir_all` |
-| `Config(String)` | read/write/serialize `config.toml` | `Config::load`/`save` |
+| Variant                           | When                                                              | Typical origin                              |
+| --------------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
+| `NotFound { what: What }`         | searched aggregate does not exist (`What::World`, `What::Backup`) | use cases, repos                            |
+| `Validation(#[from] DomainError)` | input violates domain rule                                        | value objects                               |
+| `Storage(#[from] io::Error)`      | real I/O failure (permission, disk, path)                         | repos, `copy_dir_all`, `fs::create_dir_all` |
+| `Config(String)`                  | read/write/serialize `config.toml`                                | `Config::load`/`save`                       |
 
 - **And** ports (`WorldRepository`, `BackupRepository`) return `ApplicationError`
 - **And** `Display` is readable by code (English, technical, for log/debug)
@@ -58,13 +58,13 @@ Errors today cross the system with corrupted semantics: `DomainError` is the uni
 - **And** if the payload does not have the known shape (raw string, object without `code`), returns `{ code: 'unknown', message: <payload as string> }` — **the raw message is never discarded**
 - **And** a PT-BR map by `code` produces the human message displayed to the user:
 
-| code | Human message (default) |
-|------|-------------------------|
-| `not_found` | "Mundo ou backup não encontrado" |
-| `validation` | "Dados inválidos" |
-| `storage` | "Erro ao acessar arquivos (permissões ou disco)" |
-| `config` | "Erro nas configurações" |
-| `unknown` | "Erro desconhecido" (+ raw message as detail) |
+| code         | Human message (default)                          |
+| ------------ | ------------------------------------------------ |
+| `not_found`  | "Mundo ou backup não encontrado"                 |
+| `validation` | "Dados inválidos"                                |
+| `storage`    | "Erro ao acessar arquivos (permissões ou disco)" |
+| `config`     | "Erro nas configurações"                         |
+| `unknown`    | "Erro desconhecido" (+ raw message as detail)    |
 
 ### RF-05: Bugfix — WorldList never discards the message
 
@@ -97,13 +97,13 @@ Errors today cross the system with corrupted semantics: `DomainError` is the uni
 
 Failure of **data** degrades; failure of **operation** is error. Always:
 
-| Situation | Behavior |
-|-----------|----------|
-| `level.dat` unreadable / invalid NBT | version `[0,0,0,0,0]` (default), world listed |
-| `levelname.txt` unreadable/empty | `LevelName` "Unknown World" |
-| `world_icon.jpeg` absent/unreadable | world without icon |
-| World folder with invalid `folder_name` | folder skipped, listing continues |
-| `Users/` directory nonexistent | ERROR — listing operation fails (startup warns, RF-08) |
+| Situation                               | Behavior                                               |
+| --------------------------------------- | ------------------------------------------------------ |
+| `level.dat` unreadable / invalid NBT    | version `[0,0,0,0,0]` (default), world listed          |
+| `levelname.txt` unreadable/empty        | `LevelName` "Unknown World"                            |
+| `world_icon.jpeg` absent/unreadable     | world without icon                                     |
+| World folder with invalid `folder_name` | folder skipped, listing continues                      |
+| `Users/` directory nonexistent          | ERROR — listing operation fails (startup warns, RF-08) |
 
 - **And** this table is the canonical source: nothing else degrades silently beyond it
 - **And** `NbtError` does not change — it is already the repo's quality standard; repository degradation is deliberate
@@ -112,7 +112,7 @@ Failure of **data** degrades; failure of **operation** is error. Always:
 
 ## IPC Contract (Proposed API)
 
-```rust
+``` rust
 // src-tauri/src/lib.rs
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -128,17 +128,22 @@ pub enum CommandError {
 pub type CommandResult<T> = Result<T, CommandError>;
 ```
 
-```typescript
+``` typescript
 // app/src/utils/tauriError.ts
-export type ErrorCode = 'not_found' | 'validation' | 'storage' | 'config' | 'unknown'
+export type ErrorCode =
+  | "not_found"
+  | "validation"
+  | "storage"
+  | "config"
+  | "unknown";
 
 export interface TauriError {
-  code: ErrorCode
-  message: string
+  code: ErrorCode;
+  message: string;
 }
 
-export function getTauriError(error: unknown): TauriError
-export function humanMessage(error: TauriError): string // PT-BR map (RF-04)
+export function getTauriError(error: unknown): TauriError;
+export function humanMessage(error: TauriError): string; // PT-BR map (RF-04)
 ```
 
 ---

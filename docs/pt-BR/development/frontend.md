@@ -10,7 +10,7 @@ icon: lucide/monitor
 
 O frontend é um **driving adapter** na arquitetura hexagonal:
 
-```mermaid
+``` mermaid
 flowchart TB
     subgraph Frontend["React + TypeScript"]
         subgraph Screens["Screens"]
@@ -67,10 +67,10 @@ app/
 
 > **Atenção:** o projeto usa **dois sistemas de toast simultaneamente**. Isso é dead code parcial.
 
-| Sistema | Onde é usado | Arquivo principal |
-|---------|--------------|-------------------|
+| Sistema                                | Onde é usado                           | Arquivo principal                                                      |
+| -------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------- |
 | **Custom ToastContainer/ToastContext** | WorldList, CreateBackup, ErrorBoundary | `src/components/ToastContainer.tsx`, `src/components/ToastContext.tsx` |
-| **Sonner** (via `toast` de `"sonner"`) | ListBackups, SettingsPage | `src/components/ui/toast.tsx` (wrapper do Sonner) |
+| **Sonner** (via `toast` de `"sonner"`) | ListBackups, SettingsPage              | `src/components/ui/toast.tsx` (wrapper do Sonner)                      |
 
 > **Dead code parcial:** existem dois sistemas de toast coexistindo. O custom (`ToastProvider` em `App.tsx`) é usado nas telas antigas; o Sonner (wrapper em `src/components/ui/toast.tsx`) é usado nas telas novas. Não há plano documentado de unificação.
 
@@ -78,7 +78,7 @@ app/
 
 ## Roteamento (React Router v7)
 
-```tsx
+``` tsx
 // src/router.tsx
 export const router = createBrowserRouter([
   {
@@ -109,40 +109,40 @@ Não usamos loaders — cada tela carrega seus dados no próprio componente (`us
 
 ## Telas (MVP)
 
-| Tela | Rota | Arquivos | Command Tauri |
-|------|------|----------|---------------|
-| WorldList | `/` | `WorldList.tsx` / `WorldListPage.tsx` | `cmd_list_worlds` |
+| Tela         | Rota                               | Arquivos                                    | Command Tauri                                                 |
+| ------------ | ---------------------------------- | ------------------------------------------- | ------------------------------------------------------------- |
+| WorldList    | `/`                                | `WorldList.tsx` / `WorldListPage.tsx`       | `cmd_list_worlds`                                             |
 | CreateBackup | `/world/:folderName/backup/create` | `CreateBackup.tsx` / `CreateBackupPage.tsx` | `cmd_list_worlds`, `cmd_get_backup_root`, `cmd_create_backup` |
-| ListBackups | `/world/:folderName/backups` | `ListBackups.tsx` / `ListBackupsPage.tsx` | `cmd_list_backups`, `cmd_restore_backup`, `cmd_delete_backup` |
-| Settings | `/settings` | `SettingsPage.tsx` + `Theme.tsx` | `cmd_get_config`, `cmd_save_config` |
+| ListBackups  | `/world/:folderName/backups`       | `ListBackups.tsx` / `ListBackupsPage.tsx`   | `cmd_list_backups`, `cmd_restore_backup`, `cmd_delete_backup` |
+| Settings     | `/settings`                        | `SettingsPage.tsx` + `Theme.tsx`            | `cmd_get_config`, `cmd_save_config`                           |
 
 Comportamentos comuns: estados loading/empty/error com retry, navegação por teclado (`Escape` fecha modal/tela), toasts de sucesso/erro, mensagens de erro via `humanMessage(getTauriError(err))`.
 
 ---
 
-## Integração Tauri (IPC) {#integração-tauri-ipc}
+## Integração Tauri (IPC) { #integração-tauri-ipc }
 
 ### Contrato de Erros (`CommandError`, spec 07 RF-03)
 
 Todo command que falha **rejeita com um objeto** (não mais string de debug):
 
-```json
+``` json
 { "code": "not_found", "message": "not found: backup" }
 ```
 
-| Code | Quando | Mapeia de |
-|------|--------|-----------|
-| `not_found` | Agregado procurado não existe | `ApplicationError::NotFound` |
-| `validation` | Regra de domínio violada | `ApplicationError::Validation` / `DomainError` |
-| `storage` | Falha de I/O real (permissão, disco, path) | `ApplicationError::Storage` / `io::Error` |
-| `config` | Ler/gravar `config.toml` | `ApplicationError::Config` |
-| `unknown` | Fora da taxonomia (ex.: lock envenenado) | `CommandError::unknown()` |
+| Code         | Quando                                     | Mapeia de                                      |
+| ------------ | ------------------------------------------ | ---------------------------------------------- |
+| `not_found`  | Agregado procurado não existe              | `ApplicationError::NotFound`                   |
+| `validation` | Regra de domínio violada                   | `ApplicationError::Validation` / `DomainError` |
+| `storage`    | Falha de I/O real (permissão, disco, path) | `ApplicationError::Storage` / `io::Error`      |
+| `config`     | Ler/gravar `config.toml`                   | `ApplicationError::Config`                     |
+| `unknown`    | Fora da taxonomia (ex.: lock envenenado)   | `CommandError::unknown()`                      |
 
 `message` permanece técnica (inglês, para log/debug). A tradução PT-BR é do frontend.
 
 ### Extração e Tradução (`src/utils/tauriError.ts`, RF-04)
 
-```typescript
+``` typescript
 export function getTauriError(error: unknown): TauriError
 // Extrai { code, message } de qualquer rejeição do invoke() — NUNCA
 // descarta o payload: shapes desconhecidos viram { code: 'unknown',
@@ -168,7 +168,7 @@ Uso: `humanMessage(getTauriError(err))` — padrão em toasts, banners e telas d
 
 ### DTOs TypeScript (contrato do frontend)
 
-```typescript
+``` typescript
 // src/components/WorldList.tsx
 export interface WorldSummaryDto {
   folder_name: string
@@ -203,7 +203,7 @@ interface ConfigDto {
 
 ### Invocação
 
-```typescript
+``` typescript
 import { invoke } from '@tauri-apps/api/core'
 
 const worlds = await invoke<WorldSummaryDto[]>('cmd_list_worlds')
@@ -224,17 +224,17 @@ await invoke('cmd_save_config', { config: { theme: 'dark' } })
 
 Contados em `src-tauri/src/lib.rs`:
 
-| # | Command | Descrição |
-|---|---------|-----------|
-| 1 | `cmd_list_worlds` | Lista mundos → `WorldSummaryDto[]` |
-| 2 | `cmd_create_backup` | Cria backup → `CreateBackupResponseDto` |
-| 3 | `cmd_list_backups` | Lista backups → `BackupSummaryDto[]` |
-| 4 | `cmd_restore_backup` | Restaura backup → `RestoreBackupResponseDto` |
-| 5 | `cmd_delete_backup` | Deleta backup → `DeleteBackupResponseDto` |
-| 6 | `cmd_get_backup_root` | Retorna backup_root configurado → `String` |
-| 7 | `cmd_get_config` | Retorna config (theme) → `ConfigDto` |
-| 8 | `cmd_save_config` | Salva config (theme) → `()` |
-| 9 | `cmd_feature_flags` | Mapa resolvido de feature flags → `{ name: enabled }` (spec 08) |
+| #   | Command               | Descrição                                                       |
+| --- | --------------------- | --------------------------------------------------------------- |
+| 1   | `cmd_list_worlds`     | Lista mundos → `WorldSummaryDto[]`                              |
+| 2   | `cmd_create_backup`   | Cria backup → `CreateBackupResponseDto`                         |
+| 3   | `cmd_list_backups`    | Lista backups → `BackupSummaryDto[]`                            |
+| 4   | `cmd_restore_backup`  | Restaura backup → `RestoreBackupResponseDto`                    |
+| 5   | `cmd_delete_backup`   | Deleta backup → `DeleteBackupResponseDto`                       |
+| 6   | `cmd_get_backup_root` | Retorna backup_root configurado → `String`                      |
+| 7   | `cmd_get_config`      | Retorna config (theme) → `ConfigDto`                            |
+| 8   | `cmd_save_config`     | Salva config (theme) → `()`                                     |
+| 9   | `cmd_feature_flags`   | Mapa resolvido de feature flags → `{ name: enabled }` (spec 08) |
 
 ---
 
@@ -244,7 +244,7 @@ Vitest + React Testing Library + jsdom. Setup em `src/test/setup.ts` (mocka `@ta
 
 Padrão obrigatório — blocos Given/When/Then comentados:
 
-```tsx
+``` tsx
 it('given a structured rejection when loading fails then shows the mapped human message', async () => {
   // Given
   vi.mocked(invoke).mockRejectedValue({ code: 'storage', message: 'permission denied' })
@@ -261,17 +261,17 @@ it('given a structured rejection when loading fails then shows the mapped human 
 
 ### Cobertura Unit
 
-| Arquivo | Testes | Cenários |
-|---------|--------|----------|
-| ToastContainer.test.tsx | 20 | Stack, animações, progress, hover pause, action, persist |
-| ToastContext.test.tsx | 9 | Create, dismiss, dismissAll, types, options |
-| useToast.test.tsx | 4 | Hook usage, provider check |
-| tauriError.test.ts | 10 | Extração `{code, message}`, payload nunca descartado, mapa PT-BR (spec 07, RF-04) |
-| WorldList.test.tsx | 2 | Regressão RF-05: mensagem mapeada + payload bruto como detalhe |
-| ErrorBoundary.test.tsx | 2 | RF-06: throw de filho → fallback com Recarregar; filho são passa |
-| **Total Unit** | **47** | |
+| Arquivo                 | Testes | Cenários                                                                          |
+| ----------------------- | ------ | --------------------------------------------------------------------------------- |
+| ToastContainer.test.tsx | 20     | Stack, animações, progress, hover pause, action, persist                          |
+| ToastContext.test.tsx   | 9      | Create, dismiss, dismissAll, types, options                                       |
+| useToast.test.tsx       | 4      | Hook usage, provider check                                                        |
+| tauriError.test.ts      | 10     | Extração `{code, message}`, payload nunca descartado, mapa PT-BR (spec 07, RF-04) |
+| WorldList.test.tsx      | 2      | Regressão RF-05: mensagem mapeada + payload bruto como detalhe                    |
+| ErrorBoundary.test.tsx  | 2      | RF-06: throw de filho → fallback com Recarregar; filho são passa                  |
+| **Total Unit**          | **47** |                                                                                   |
 
-```bash
+``` bash
 cd app && bun run test         # 47 passed
 cd app && bun run build        # TypeScript + Vite build OK
 ```
@@ -282,20 +282,20 @@ cd app && bun run build        # TypeScript + Vite build OK
 
 > **Fonte da verdade são os arquivos** — este doc não copia configs (cópia apodrece):
 
-| Arquivo | O que define |
-|---------|--------------|
-| `vite.config.ts` | Plugins React/Tailwind, alias `@/` (`fileURLToPath`), dev server porta 1420 |
-| `vitest.config.ts` | jsdom, setup, alias `@/`, glob de testes |
-| `tsconfig.app.json` | `verbatimModuleSyntax`, `moduleResolution: bundler`, strict |
-| `components.json` | shadcn/ui (style new-york, baseColor slate, aliases `@/`) |
-| `src-tauri/tauri.conf.json` | `frontendDist: ../app/dist`, `devUrl: http://localhost:1420`, hooks bun |
-| `package.json` | Dependências e scripts |
+| Arquivo                     | O que define                                                                |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `vite.config.ts`            | Plugins React/Tailwind, alias `@/` (`fileURLToPath`), dev server porta 1420 |
+| `vitest.config.ts`          | jsdom, setup, alias `@/`, glob de testes                                    |
+| `tsconfig.app.json`         | `verbatimModuleSyntax`, `moduleResolution: bundler`, strict                 |
+| `components.json`           | shadcn/ui (style new-york, baseColor slate, aliases `@/`)                   |
+| `src-tauri/tauri.conf.json` | `frontendDist: ../app/dist`, `devUrl: http://localhost:1420`, hooks bun     |
+| `package.json`              | Dependências e scripts                                                      |
 
 ---
 
 ## Comandos de Desenvolvimento
 
-```bash
+``` bash
 cd app && bun run dev         # Vite dev server (http://localhost:1420)
 cargo tauri dev               # Rust + frontend + janela Tauri
 cd app && bun run build       # dist/ para Tauri

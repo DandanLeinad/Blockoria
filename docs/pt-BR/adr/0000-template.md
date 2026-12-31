@@ -24,5 +24,5 @@ status: Template
 ## Alternatives Considered
 
 | Alternativa | Por que rejeitada |
-|-------------|-------------------|
-| [Opção] | [Motivo concreto] |
+| ----------- | ----------------- |
+| [Opção]     | [Motivo concreto] |

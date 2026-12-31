@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD033 MD041 -->
 <div align="center">
 
 # Blockoria
@@ -13,7 +14,7 @@
 </div>
 
 > [!CAUTION]
-> ### NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+> NOT AN OFFICIAL MINECRAFT PRODUCT - NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT
 
 ![Blockoria world list](docs/assets/screenshots/worlds.png)
 
@@ -50,10 +51,10 @@ cargo tauri dev
 
 ## Where your files are
 
-| What | Folder |
-| --- | --- |
-| Minecraft worlds | `%APPDATA%\Minecraft Bedrock\Users\` |
-| Blockoria backups | `%APPDATA%\Blockoria\backups\` |
+| What              | Folder                               |
+| ----------------- | ------------------------------------ |
+| Minecraft worlds  | `%APPDATA%\Minecraft Bedrock\Users\` |
+| Blockoria backups | `%APPDATA%\Blockoria\backups\`       |
 
 ## For developers
 
@@ -79,4 +80,4 @@ More in the [documentation (en)](https://dandanleinad.github.io/Blockoria/en/) a
 [AGPL-3.0-or-later](LICENSE).
 
 > [!CAUTION]
-> ### NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT

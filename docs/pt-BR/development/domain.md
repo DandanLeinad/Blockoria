@@ -8,17 +8,17 @@ Camada de domínio pura, sem dependências externas.
 
 ## Value Objects (9)
 
-| VO | Descrição | Testes |
-|------|-----------|--------|
-| `WorldFolderName` | Nome da pasta do mundo (12 chars + `=`) | 7 |
-| `LevelName` | Nome de exibição do mundo | 4 |
-| `WorldPath` | Caminho do mundo (FS: exists + is_dir) | 5 |
-| `AccountId` | ID da conta Microsoft | 4 |
-| `WorldVersion` | Versão do mundo `[u16; 5]` ≥ 0 | 4 |
-| `WorldIconPath` | Caminho do ícone (`world_icon.jpeg`) | 6 |
-| `BackupTimestamp` | Timestamp UTC do backup | 6 |
-| `BackupPath` | Caminho do diretório de backup | 5 |
-| `WorldLocation` | Localização do mundo: `Account(AccountId)` \| `Shared` | 11 |
+| VO                | Descrição                                              | Testes |
+| ----------------- | ------------------------------------------------------ | ------ |
+| `WorldFolderName` | Nome da pasta do mundo (12 chars + `=`)                | 7      |
+| `LevelName`       | Nome de exibição do mundo                              | 4      |
+| `WorldPath`       | Caminho do mundo (FS: exists + is_dir)                 | 5      |
+| `AccountId`       | ID da conta Microsoft                                  | 4      |
+| `WorldVersion`    | Versão do mundo `[u16; 5]` ≥ 0                         | 4      |
+| `WorldIconPath`   | Caminho do ícone (`world_icon.jpeg`)                   | 6      |
+| `BackupTimestamp` | Timestamp UTC do backup                                | 6      |
+| `BackupPath`      | Caminho do diretório de backup                         | 5      |
+| `WorldLocation`   | Localização do mundo: `Account(AccountId)` \| `Shared` | 11     |
 
 ## Métodos / Traits Relevantes
 
@@ -31,35 +31,35 @@ Camada de domínio pura, sem dependências externas.
 
 ## Entities / Aggregates
 
-| Entity | Tipo | Descrição |
-|--------|------|-----------|
-| `World` | Aggregate Root | Mundo Minecraft com folder_name, level_name, path, account_id, version, icon_path |
+| Entity   | Tipo           | Descrição                                                                              |
+| -------- | -------------- | -------------------------------------------------------------------------------------- |
+| `World`  | Aggregate Root | Mundo Minecraft com folder_name, level_name, path, account_id, version, icon_path      |
 | `Backup` | Aggregate Root | Backup com world_folder_name, world_account_id, world_version, created_at, backup_path |
 
 ## DomainError (8 variants)
 
 Puramente **validação** — cada variante é uma regra de value object violada. I/O não entra aqui (veja `ApplicationError` na aplicação).
 
-| Variant | Quando ocorre |
-|---------|---------------|
+| Variant                  | Quando ocorre                                                    |
+| ------------------------ | ---------------------------------------------------------------- |
 | `InvalidWorldFolderName` | Formato inválido (não 12 chars, não termina com `=`, whitespace) |
-| `InvalidWorldPath` | Vazio, não existe, não é diretório |
-| `InvalidWorldIconPath` | Nome do arquivo não é `world_icon.jpeg` |
-| `InvalidLevelName` | Vazio ou apenas whitespace |
-| `InvalidAccountId` | Vazio ou apenas whitespace |
-| `InvalidWorldVersion` | Não tem 5 elementos ou contém negativos |
-| `InvalidBackupTimestamp` | Anterior a Unix epoch (1970) |
-| `InvalidBackupPath` | Vazio, não existe, não é diretório |
+| `InvalidWorldPath`       | Vazio, não existe, não é diretório                               |
+| `InvalidWorldIconPath`   | Nome do arquivo não é `world_icon.jpeg`                          |
+| `InvalidLevelName`       | Vazio ou apenas whitespace                                       |
+| `InvalidAccountId`       | Vazio ou apenas whitespace                                       |
+| `InvalidWorldVersion`    | Não tem 5 elementos ou contém negativos                          |
+| `InvalidBackupTimestamp` | Anterior a Unix epoch (1970)                                     |
+| `InvalidBackupPath`      | Vazio, não existe, não é diretório                               |
 
 ## Testes
 
-| Métrica | Valor |
-|---------|-------|
-| Testes unitários | 66 |
-| Doctests | 12 |
-| **Total** | **78 passando** |
+| Métrica          | Valor           |
+| ---------------- | --------------- |
+| Testes unitários | 66              |
+| Doctests         | 12              |
+| **Total**        | **78 passando** |
 
-```bash
+``` bash
 cargo test -p blockoria-domain        # 66 passed
 cargo test -p blockoria-domain --doc  # 12 passed
 ```

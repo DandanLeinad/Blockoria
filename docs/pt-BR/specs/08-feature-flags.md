@@ -39,11 +39,11 @@ O frontend é consumidor read-only: fonte única no backend, mapa entregue por
 
 - **Dado** o crate `blockoria-application`
 - **Então** ele define:
-  - `trait FeatureFlags: Send + Sync` com um único método **infallível**:
-    `is_enabled(&self, flag: Flag) -> bool` — sem `Result`; flag ignorada ou
-    sem sobreposição resolve para o default do código
-  - `enum Flag` com `name() -> &'static str`, `default_enabled() -> bool` e
-    `const ALL: &'static [Flag]`
+- `trait FeatureFlags: Send + Sync` com um único método **infallível**:
+  `is_enabled(&self, flag: Flag) -> bool` — sem `Result`; flag ignorada ou
+  sem sobreposição resolve para o default do código
+- `enum Flag` com `name() -> &'static str`, `default_enabled() -> bool` e
+  `const ALL: &'static [Flag]`
 - **E** o enum **nasce vazio**: cada flag é introduzida pela spec da feature
   que ela esconde (a 09 introduz `OrphanRestore`) — mecanismo sem consumidor
   não inventa flag de mentira
@@ -53,9 +53,9 @@ O frontend é consumidor read-only: fonte única no backend, mapa entregue por
 
 Nomenclatura (a primeira flag, chegando com a spec 09):
 
-| Conceito | Valor |
-|----------|-------|
-| Variante | `Flag::OrphanRestore` |
+| Conceito                                    | Valor                         |
+| ------------------------------------------- | ----------------------------- |
+| Variante                                    | `Flag::OrphanRestore`         |
 | `name()` / token do env / chave no mapa IPC | `orphan_restore` (snake_case) |
 
 > O prefixo `feature.` do exemplo de nomeação do AGENTS.md era o caminho no
@@ -66,10 +66,10 @@ Nomenclatura (a primeira flag, chegando com a spec 09):
 
 - **Dado** o crate `blockoria-infrastructure`
 - **Então** `CodeFeatureFlags` (unit struct, sem estado) implementa o port:
-  - em **debug**, lê `BLOCKORIA_FLAGS` — lista separada por vírgula, com trim,
-    match exato contra `name()`; token que casa → `true`
-  - em **release**, o `let` do env é **removido na compilação**
-    (`#[cfg(not(debug_assertions))]`) — o resultado é sempre o default
+- em **debug**, lê `BLOCKORIA_FLAGS` — lista separada por vírgula, com trim,
+  match exato contra `name()`; token que casa → `true`
+- em **release**, o `let` do env é **removido na compilação**
+  (`#[cfg(not(debug_assertions))]`) — o resultado é sempre o default
 - **E** token desconhecido (não casa com nenhuma flag de `Flag::ALL`) emite
   **aviso em stderr** — typo de env var não vira meia hora de debug silencioso
 - **E** nenhuma mudança em `Config`/`config.toml`/`cmd_save_config` — flags não
@@ -77,13 +77,13 @@ Nomenclatura (a primeira flag, chegando com a spec 09):
 
 Tabela de resolução (fonte canônica):
 
-| Situação | Resultado |
-|----------|-----------|
-| Release, qualquer `BLOCKORIA_FLAGS` | `default_enabled()` (código do env não existe no binário) |
-| Debug, sem `BLOCKORIA_FLAGS` | `default_enabled()` |
-| Debug, token `== name()` | `true` |
-| Debug, token não listado / desconhecido | default + aviso em stderr |
-| Debug, lista vazia ou só espaços | `default_enabled()` |
+| Situação                                | Resultado                                                 |
+| --------------------------------------- | --------------------------------------------------------- |
+| Release, qualquer `BLOCKORIA_FLAGS`     | `default_enabled()` (código do env não existe no binário) |
+| Debug, sem `BLOCKORIA_FLAGS`            | `default_enabled()`                                       |
+| Debug, token `== name()`                | `true`                                                    |
+| Debug, token não listado / desconhecido | default + aviso em stderr                                 |
+| Debug, lista vazia ou só espaços        | `default_enabled()`                                       |
 
 - **E** não existe sintaxe de desligar (`flag=false`): todas as flags nascem
   `false`; forçar-off de um default-true é YAGNI
@@ -114,12 +114,12 @@ Tabela de resolução (fonte canônica):
 
 ### RF-05: Ciclo de vida (contrato central)
 
-| Operação | Passos |
-|----------|--------|
-| **Criar** | 1. A spec da feature declara nome + default (quase sempre `false`). 2. `+1` variante no enum. 3. `+1` arm em `name()` — match exaustivo **obriga**. 4. `+1` arm em `default_enabled()` — idem. 5. `+1` em `Flag::ALL`. 6. Use case ganha `&dyn FeatureFlags`; **o command recusa com `ApplicationError::Config` quando a flag está desligada** — gate no backend, nunca só UI. BDD cobre os dois estados; testes injetam fake, nunca env real. 7. Front: `+1` membro na union TS (quando a UI branchear). |
-| **Editar** (dev) | `$env:BLOCKORIA_FLAGS="nome"` + restart do `cargo tauri dev`. Sem UI, sem command de `set`. |
-| **Graduar** (flag → código permanente) | 1. Remover a variante → o compilador lista `name()`, `default_enabled()`, `ALL`, use case, command, fakes de teste. 2. Remover a branch desligada + o parâmetro do use case; manter o caminho da feature. 3. Remover o membro da union TS → `tsc` lista os usos. 4. Remover cenários BDD/testes do estado "off" (comportamento transitório). 5. Atualizar spec/ADR se a decisão for arquitetural. É **definition of done**, não faxina opcional. |
-| **Cancelar** | Igual a graduar, removendo também o código da feature. |
+| Operação                               | Passos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Criar**                              | 1. A spec da feature declara nome + default (quase sempre `false`). 2. `+1` variante no enum. 3. `+1` arm em `name()` — match exaustivo **obriga**. 4. `+1` arm em `default_enabled()` — idem. 5. `+1` em `Flag::ALL`. 6. Use case ganha `&dyn FeatureFlags`; **o command recusa com `ApplicationError::Config` quando a flag está desligada** — gate no backend, nunca só UI. BDD cobre os dois estados; testes injetam fake, nunca env real. 7. Front: `+1` membro na union TS (quando a UI branchear). |
+| **Editar** (dev)                       | `$env:BLOCKORIA_FLAGS="nome"` + restart do `cargo tauri dev`. Sem UI, sem command de `set`.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Graduar** (flag → código permanente) | 1. Remover a variante → o compilador lista `name()`, `default_enabled()`, `ALL`, use case, command, fakes de teste. 2. Remover a branch desligada + o parâmetro do use case; manter o caminho da feature. 3. Remover o membro da union TS → `tsc` lista os usos. 4. Remover cenários BDD/testes do estado "off" (comportamento transitório). 5. Atualizar spec/ADR se a decisão for arquitetural. É **definition of done**, não faxina opcional.                                                          |
+| **Cancelar**                           | Igual a graduar, removendo também o código da feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ### RF-06: Cargo features ≠ feature flags
 
