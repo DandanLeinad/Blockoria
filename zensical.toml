@@ -33,10 +33,12 @@ nav = [
   ] },
   { "Projeto" = [
     { "Decisões (ADRs)" = [
+      { "Índice" = "adr/index.md" },
       { "ADR-0001: Taxonomia de erros por camada (`ApplicationError`)" = "adr/0001-error-taxonomy.md" },
       { "ADR-0002: Feature flags com default no código e sobreposição só em debug" = "adr/0002-feature-flags.md" },
     ] },
     { "Especificações" = [
+      { "Índice" = "specs/index.md" },
       { "Spec: Listar Mundos (Tela 1 de 3)" = "specs/01-list-worlds.md" },
       { "Spec: Criar Backup (Tela 2 de 3)" = "specs/02-create-backup.md" },
       { "Spec: Restaurar Backup (Tela 3 de 3)" = "specs/03-restore-backup.md" },

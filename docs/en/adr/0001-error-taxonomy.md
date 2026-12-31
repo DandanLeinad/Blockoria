@@ -19,7 +19,7 @@ Up to v0.9.1, `DomainError` was the universal error type of the entire backend: 
 - Without categories, no boundary can decide anything: Tauri's `CommandError` serialized the debug string (`"Domain error: InvalidWorldPath: ..."`) directly to the frontend, which had no way to programmatically distinguish "not found" from "no disk permission".
 - Missing categories = generic messages or leaking internals in English on the UI (WorldList even discarded the real message due to an `instanceof Error` bug).
 
-Full specification: `docs/specs/07-error-handling.md`.
+Full specification: [`07-error-handling.md`](../specs/07-error-handling.md).
 
 ## Decision
 
@@ -51,5 +51,5 @@ Full specification: `docs/specs/07-error-handling.md`.
 
 ## References
 
-- Spec: [`docs/specs/07-error-handling.md`](../specs/07-error-handling.md)
+- Spec: [`07-error-handling.md`](../specs/07-error-handling.md)
 - BDD: [`tests/features/07-error-handling.feature`](https://github.com/DandanLeinad/blockoria/blob/main/tests/features/07-error-handling.feature)

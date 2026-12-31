@@ -121,6 +121,6 @@ Resolution table (canonical source):
 
 ## References
 
-- ADR: [`docs/adr/0002-feature-flags.md`](../adr/0002-feature-flags.md)
+- ADR: [`0002-feature-flags.md`](../adr/0002-feature-flags.md)
 - BDD: [`tests/features/08-feature-flags.feature`](https://github.com/DandanLeinad/blockoria/blob/main/tests/features/08-feature-flags.feature)
 - AGENTS.md — sections "Trunk-based development and feature flags" and "Adapters"
