@@ -32,9 +32,14 @@ jobs:
         run: uvx zensical@latest build -f zensical.en.toml --clean --strict
       - name: Redirect root to pt-BR
         run: |
-          echo '<meta charset="utf-8">' > site/index.html
-          echo '<meta http-equiv="refresh"' >> site/index.html
-          echo 'content="0; url=/Blockoria/pt-br/"' >> site/index.html
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=/Blockoria/pt-br/">
+          <title>Blockoria</title>
+          <a href="/Blockoria/pt-br/">Português</a> |
+          <a href="/Blockoria/en/">English</a>
+          HTML
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
