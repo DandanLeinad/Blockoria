@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.2] - 2026-12-31
+
+### Documentation
+
+- docs: complete bilingual documentation (pt-BR + en) — specs 01–08, ADRs 0000–0002, development pages
+- docs: convert ASCII art diagrams to Mermaid in specs and development pages
+- docs: fix internal links across English docs (`../specs/`, `../adr/`)
+- docs: add missing `docs/en/specs/index.md` and index entries to both `zensical.toml` and `zensical.en.toml`
+- docs: update AGENTS.md, README.md, README.pt-BR.md to reflect bilingual structure (`docs/pt-BR/`, `docs/en/`)
+- docs: fix `zensical.toml` `docs_dir` case to match `docs/pt-BR` folder
+
 ## [0.11.1] - 2026-12-17
 
 ### Dependencies
