@@ -51,5 +51,5 @@ Especificação completa: `docs/specs/07-error-handling.md`.
 
 ## Referências
 
-- Spec: [`docs/specs/07-error-handling.md`](../specs/07-error-handling.md)
+- Spec: [`07-error-handling.md`](../specs/07-error-handling.md)
 - BDD: [`tests/features/07-error-handling.feature`](https://github.com/DandanLeinad/blockoria/blob/main/tests/features/07-error-handling.feature)
